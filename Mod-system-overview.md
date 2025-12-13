@@ -20,18 +20,25 @@ Each mod gets a separate subfolder, e.g. Mods/MyMod1, Mods/MyMod2 and so on:
 
 ![mods_folder_02.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mods_folder_02.png)
 
-In each mod folder, there should be a metadata.yaml file that provides some essential information about content of the mod to the game, allowing for loading it and for drawing of mod management UI
+In each mod folder, there should be a `metadata.yaml` file that provides some essential information about content of the mod to the game, allowing for loading it and for drawing of mod management UI
 
 * Identifier (unique internal name for the mod used to confirm the game isn't loading multiple copies of the same mod, used to store settings etc.)
 * Version
+* Loading priority (which mods load first)
 * Included types of content (more on that later)
-* Compatible versions of the game (e.g. gameVersionMin: 2.0 is required for PB 2.0 to recognize and load any mods)
+* Compatible versions of the game (e.g. `gameVersionMin: 2.0` is required for PB 2.0 to recognize and load any mods)
 * Name & description
 
-Here's an example of a metadata.yaml file featuring all the fields mentioned above:
+Here's an example of a `metadata.yaml` file featuring all the fields mentioned above:
 
-![mods_folder_02.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mods_folder_02.png)
+![mod_metadata_02.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mod_metadata_02.png)
 
 ## Mod loading
 
-The game applies mods on startup. If you install, disable or re-enable a mod, you will need to restart the game to see the effects.
+The game scans the Mods folder on startup. It starts by attempting to read `metadata.yaml`. From there, it attempts to load content declared by the metadata. For example, if the metadata says the mod includes config overrides, the game will attempt to find the ConfigOverrides folder and load its contents. If a mod encounters an error (e.g. version incompatibility, mismatch between metadata and content or bad data), it will be recorded to make debugging easier.
+
+You can see the list of loaded mods in the top right of the main menu and in the Mods window available through the main menu. The Mods window lets you inspect errors that might prevent a mod from loading, inspect the metadata and optionally disable mods. By default, the game considers all Workshop subscriptions and all folders under the Mods folder to be active, but disabling them through the Mods menu is a convenient way to manage them without needing to unsubscribe or delete anything.
+
+![t1_05_ingame.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t1_05_ingame.png)
+
+If you install, change, disable or re-enable a mod while the game is running, you will need to restart the game to see the effects.

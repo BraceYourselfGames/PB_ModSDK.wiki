@@ -196,7 +196,18 @@ Refer to the [[Including textures|Including-textures]] to learn about making thi
 
 ## Full localizations
 
-> Work in progress
+- Metadata flag: `includesLocalizations`
+- Folder: `Localizations/`
+
+This content type allows you to add entire new localizations to the game. General principle is as follows:
+
+* Copy official English folder from game installation folder `Configs/Text` into `MyMod/Localizations`, rename it to the language you are localizing the game into, e.g.`MyMod/Localizaions/French`
+* Translate all text in the included files
+* If a mod with localization is loaded, game settings window will have a new Language setting that will let you switch to localization language
+
+Some additional notes:
+* To test coverage of the localization system, there is a console command `data.toggle-localization-debug`, which will render all localized text in a different color and randomize its content
+* To determine which part of a game uses which portion of localization database, it's recommended to use IL inspection tools like ILSpy or dotPeek, open `Assembly-CSharp` from game install folder and look for methods named `ResolveText` in files inheriting from `DataContainer` class. Majority of databases in the game resolve localized text in such methods, and reading them will allow you to learn how localization keys are generated and used from data keys. This can also be useful for localization editing mods discussed above.
 
 # Other notes
 

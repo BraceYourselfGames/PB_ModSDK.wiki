@@ -1,4 +1,5 @@
-This page details the design of the modding system in Phantom Brigade and is intended for mod developers interested in the internal workings of the game. We recommend using the tools provided with the SDK for most mods: manual file editing should ideally be the last resort option.
+# Mod system design
+This section details the design of the modding system in Phantom Brigade and is intended for mod developers interested in the internal workings of the game. We recommend using the tools provided with the SDK for most mods: manual file editing should ideally be the last resort option.
 
 ## Standalone mod files
 Due to data-driven structure with exposed config files, most of the Phantom Brigade can be easily modified. It's possible to alter scenarios, rebalance equipment, add new units or localization, etc. by changing the config files loaded by the game. However, we do not recommend directly modifying the files in the install directory for a number of reasons:
@@ -42,3 +43,33 @@ You can see the list of loaded mods in the top right of the main menu and in the
 ![t1_05_ingame.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t1_05_ingame.png)
 
 If you install, change, disable or re-enable a mod while the game is running, you will need to restart the game to see the effects.
+
+# Content types
+
+Mods can include different content types. These are represented by subfolders in the mod folder and their presence is declared in `metadata.yaml`. The set of supported content types has expanded over time to include configs, localizations, images and more.
+
+## Config overrides
+
+![mod_content_overrides_02.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mod_content_overrides_02.png)
+
+- Metadata flag: `includesConfigOverrides`
+- Folder: `ConfigOverrides/`
+
+This is the simplest possible type of mod content, quite similar to editing Configs folder directly.
+
+* Duplicates parts of Configs folder hierarchy under Mods/[ModName]/ConfigOverrides and you can replace anything or add new files.
+* The files you place there have to be modified copies of .yaml configs from the game, with exact same internal layout
+* The changes are injected whenever database is reloaded, not just on game initialization, so they are resistant to databases loading late, databases loading multiple times etc.
+* For instance, you can put new weapon at `Mods/[ModName]/ConfigOverrides/DataDecomposed/Equipment/Part_Presets/my_new_weapon.yaml` and the game will load it
+* Another example: you can put your own version of global settings config at `Mods/[ModName]/ConfigOverrides/Data/Settings/simulation.yaml`  and it will be the version of global settings game will start using
+* Limitation: Only contents of Data and DataDecomposed folders are supported. We have some other files under Configs that can't be modified with this mod content type for the time being. Applying a mod with config overrides is not a disk operation modifying files in PB/Configs directly; it's an injection operation during loading steps of `DataLinker` and `DataMultiLinker` data managers. The files that can be overwritten, however, are what you'd usually want to modify anyway - other files are a small minority and aren't a good fit for modding (some old binary files, unused configs predating current database system etc).
+
+Refer to the [[Config modifications|Config-modifications]] to learn about making this type of modification with the SDK.
+
+## Config edits
+
+![mod_content_edits_02.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mod_content_edits_02.png)
+
+This content type allows for much more fine grained modifications resistant to multiple mods modifying the same file, file changing shape when game is updated etc.
+
+Refer to the [[Config editing system|Config-editing-system]] to learn about making this type of modification with the SDK.

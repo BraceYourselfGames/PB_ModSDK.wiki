@@ -99,27 +99,28 @@ The format of these edit configs is relatively simple. The main limitation is th
 
 For normal fields, the following operations are supported:
 * Overwriting a value with specified new value
-  * - `'field: 7'` - overwrite field named fieldwith value of 7
+  * `- 'field: 7'` - overwrite field named fieldwith value of 7
 * For `List<T>`, the following operations are supported:
   * Overwriting a value with specified new value
-    * - `'list.4: 7'` - overwrite index 4 in list named listwith value of 7
+    * `- 'list.4: 7'` - overwrite index 4 in list named listwith value of 7
   * Adding a new value at specified index:
-    * - `'list.0: 7 !+'` - insert value of 7 to the very beginning of the list
-    * - `'list.8: 7 !+'` - insert value of 7 to index 8 (if list has more entries) or just to the very end of the list (if list has fewer entries than 8)
+    * `- 'list.0: 7 !+'` - insert value of 7 to the very beginning of the list
+    * `- 'list.8: 7 !+'` - insert value of 7 to index 8 (if list has more entries) or just to the very end of the list (if list has fewer entries than 8)
   * Removing a specified index:
-    * - `'list.3: !-'` - remove entry at index 3
+    * `- 'list.3: !-'` - remove entry at index 3
 * For `HashSet<string>`, the following operations are supported:
   * Adding a value:
-    * - `'tags: context_facility !+'` - attempt to insert the string `context_facility` to the hash set tags
+    * `- 'tags: context_facility !+'` - attempt to insert the string `context_facility` to the hash set tags
   * Removing a value:
-    * - `'tags: context_fort !-'` - attempt to remove the string `context_fort` from the hash set
+    * `- 'tags: context_fort !-'` - attempt to remove the string `context_fort` from the hash set
 * For `Dictionary<T>`, the following operations are supported:
   * Overwriting a value with specified new value
-    * - `'dictionary.existing_key: true'` - overwrite value at key `existing_key` in dictionary named dictionary with value of `true`
+    * `- 'dictionary.existing_key: true'` - overwrite value at key `existing_key` in dictionary named dictionary with value of `true`
   * Adding a new entry:
-    * - `'dictionary.new_key: true !+'` - attempt to insert value of true with new key `new_key` into the dictionary
+    * `- 'dictionary.new_key: true !+'` - attempt to insert value of true with new key `new_key` into the dictionary
   * Removing an entry:
-    * - `'dictionary.existing_key: !-'` - attempt to remove the entry with key with `existing_key`
+    * `- 'dictionary.existing_key: !-'` - attempt to remove the entry with key with `existing_key`
+
 Full set of supported operation tags:
 * `!+` - add new entry
 * `!-` - remove entry

@@ -105,8 +105,9 @@ For normal fields, the following operations are supported:
   * `- 'field: 7'` - overwrite field named fieldwith value of 7
 * For `List<T>`, the following operations are supported:
   * Overwriting a value with specified new value
-    * `- 'list.4: 7'` - overwrite index 4 in list named listwith value of 7
+    * `- 'list.4: 7'` - overwrite index 4 in list named list with a value of 7
   * Adding a new value at specified index:
+    * `- 'list.3: !+'` - create a new object (whatever the type may be) and add it to the list at index 3
     * `- 'list.0: 7 !+'` - insert value of 7 to the very beginning of the list
     * `- 'list.8: 7 !+'` - insert value of 7 to index 8 (if list has more entries) or just to the very end of the list (if list has fewer entries than 8)
   * Removing a specified index:
@@ -120,6 +121,7 @@ For normal fields, the following operations are supported:
   * Overwriting a value with specified new value
     * `- 'dictionary.existing_key: true'` - overwrite value at key `existing_key` in dictionary named dictionary with value of `true`
   * Adding a new entry:
+    * `- 'dictionary.new_key: !+'` - create a new object (whatever the type may be) and try to insert it to the dictionary at key `new_key`
     * `- 'dictionary.new_key: true !+'` - attempt to insert value of true with new key `new_key` into the dictionary
   * Removing an entry:
     * `- 'dictionary.existing_key: !-'` - attempt to remove the entry with key with `existing_key`

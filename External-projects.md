@@ -4,20 +4,24 @@ By default, mod projects are stored next to other user data for Phantom Brigade,
 
 ## Custom project folders
 ![t8_01_settings.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t8_01_settings.png)
+
 To start using external project folders, you need to adjust the SDK user settings. They are available on top of the Mod manager inspector, as shown on the image below. Inside them, you can set any number of additional directories that the SDK should scan to locate mod projects. Make sure you select a root folder above any individual mod project, not mod project folders themselves - as in, a folder similar to ModsSource.
 
 Once you are done selecting a folder, make sure to click "Save settings". Your user settings are stored in the SDK folder (under ConfigsModTools/user_settings.yaml), but they are excluded from version control, so don't worry about accidentally modifying the SDK repository when you edit these settings.
 
 ## Folder structure
 ![t8_02_folder_ext_root.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t8_02_folder_ext_root.png)
+
 The most common use case is linking a local Git repository to the SDK. This allows you to use all the SDK tools while having a perfect overview of every single file change in your mod. This makes updating to Configs from new versions of Phantom Brigade a breeze, makes it easy to revert changes that went wrong, etc. Refer to the image above for an example of the target folder. As we mentioned above, it should be a root folder: a location one level above project.yaml and metadata.yaml files.
 
 ## Mod project subfolder
 ![t8_02_folder_ext_mod.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t8_02_folder_ext_mod.png)
+
 Here is how a mod project subfolder under a custom mod folder usually looks like. If you see project.yaml and metadata.yaml, you're in the right place.
 
 ## Mod project subfolder
 ![t8_03_relations.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t8_03_relations.png)
+
 The typical way to set this up is:
 
 - Make an empty GitHub repository. In case of this example, we named the repository `PB_ModSDK_Samples`

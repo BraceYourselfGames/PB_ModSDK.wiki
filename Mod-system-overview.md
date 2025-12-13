@@ -149,7 +149,7 @@ This is a very powerful type of mod content enabled by C#/Unity's reliance on ed
 * It then fetches types from that assembly and tries to find a class inheriting from special type `ModLink` - if found, it's instantiated, filled with data, and has a special entry method invoked
 * `ModLink` provides an entry point to modders: you can declare an override to `OnLoad` method in it, executing arbitrary code; you get access to full mod metadata (so you know where you are, what mod you're in, what other mods are loaded) and access to the Harmony patcher object, allowing you to modify code in PB.
 
-![mod_content_libraries_02.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mod_content_libraries_02.png)
+![mods_content_libraries_02.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mods_content_libraries_02.png)
 
 General setup of a new library goes as follows:
 
@@ -171,3 +171,37 @@ General setup of a new library goes as follows:
   * All of these patches will be applied automatically unless you declare `OnLoad` override and comment out `base.OnLoad (harmonyInstance)` call in it.
 * Build the .dll, place it in Libraries folder of your mod
 * You are free to get into the logic setting up scenario units and changing how they are generated. You are also free to override how post-deserialization code in some data container works, changing how weapon efficiency is explained to AI, you are free to prefix, postfix or entirely replace any method you want modified - sky's the limit. Most mods changing logic or implementing new systems in Unity games such as Rimworld, Oxygen not Included, KSP and others operate on a similar principle.
+
+Refer to the [[Including libraries|Including-libraries]] to learn about making this type of modification with the SDK.
+
+## Textures
+
+- Metadata flag: `includesTextures`
+- Folder: `Textures/`
+
+This content type allows you to overwrite existing textures or extend the set of available textures:
+
+* Place your textures under under Mods/[ModName]/Textures.
+* If the folder is not recognized by the game, it will be skipped (see PhantomBrigade_Data/StreamingAssets/UI to see what folders the game knows about and samples of content in them)
+* If a texture doesn't match the requirements game has defined for a given folder, it will be skipped (inspect existing textures in StreamingAssets to determine the required format)
+* If a texture with the same name was already loaded (for a given folder), it will be replaced. If no such name existed before, new texture will be registered under it.
+
+Refer to the [[Including textures|Including-textures]] to learn about making this type of modification with the SDK.
+
+## Localization edits
+
+> Work in progress
+
+Refer to the [[Including textures|Including-textures]] to learn about making this type of modification with the SDK.
+
+## Full localizations
+
+> Work in progress
+
+# Other notes
+
+Keep an eye out on game log - it will contain plenty of information from mod manager in case anything goes wrong, or confirmation of successful loading if everything goes well. Look for messages towards very beginning of the log, prefixed with “Mod Manager”. To look at the log, press Ctrl+Shift+F11 or [open the log file in application data folder](https://docs.unity3d.com/Manual/LogFiles.html).
+
+It might also be useful to enable `developerMode: true` property in `debug.yaml` in `AppData/Local/PhantomBrigade/Settings` to get access to additional options, debug information and console commands while developing a mod.
+
+**Note that no bug reports or crashes from a game in developer mode or with active mods will be processed by BYG.**

@@ -55,5 +55,5 @@ With your mod now installed, it should be discovered and automatically enabled t
 Now that you know the basics, it's time to make your mod do something. For now, it's just a metadata file, which has no effects on its own. To change the game, you'll need to include some content. Mods support quite a lot of different content types so check out the rest of the tutorials to learn how to add some of these content types to your mod.
 
 ## Further reading
-- [[External-projects]]
-- [[Config-modifications]]
+- [[External projects|External-projects]]
+- [[Config modifications|Config-modifications]]

@@ -10,9 +10,12 @@ The SDK is a standalone Unity Project distributed as a Git repository. Follow th
 
 Pick a drive with at least 10Gb of free space and select a location with a short path, such as **C:/Work/Unity Projects/PB_ModSDK**. The core repository is a fairly small download, but an optional asset package totals around 4Gb. Full import of the project with the optional asset package installed might create up to 5Gb of temporary files, hence our recommendation to reserve up to 10Gb.
 
-## Optional assets
-
-The optional asset package unlocks the full functionality of the SDK. We recommend [downloading the package](https://cdn.braceyourselfgames.com/PB/PB_ModSDK_AssetPackage_V20B.unitypackage) (~3.7Gb) in the background while you set up the main project and follow the initial tutorials. The assets were separated into an optional download to keep this repository lightweight and easy to update. They include 3D models of mech items, levels, props, textures, landscapes and some other art assets. These files are not required for most of the tools included in the SDK, but they unlock ability to view and edit levels, items, landscape metadata etc.
+Once everyting is set up, refer to other articles in this wiki to learn more or use the Getting Started window to get your bearings: 
 
 ![desc_getting_started.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/repo/desc_getting_started.png)
-Follow the instructions in the Getting Started window to install this optional asset package.
+
+## Optional assets
+
+The optional asset package unlocks the full functionality of the SDK. We recommend [downloading the package](https://cdn.braceyourselfgames.com/PB/PB_ModSDK_AssetPackage_V20B.unitypackage) (~3.7Gb) in the background while you set up the main project and follow the initial tutorials. The assets were separated into an optional download to keep this repository lightweight and easy to update. They include 3D models of mech items, levels, props, textures, landscapes and some other art assets. These files are not required for most of the tools included in the SDK, but they unlock ability to view and edit levels, items, landscape metadata etc. Follow the tutorial here for more information:
+- [[Installing-the-optional-assets]]
+

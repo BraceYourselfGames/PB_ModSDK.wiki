@@ -19,8 +19,9 @@ Once the import is done, click `PB Mod Tools/Rebuild Resource DB` in the top too
 Some of the imported assets might need a restart to start working. To ensure everything is loaded properly, it's best to restart the Unity Editor after completing all previous steps.
 
 ## Check the scene
-![t4_03_scene.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t4_03_scene.png)
 
-To switch to the full toolkit, open the extended scene. Open the `game_extended_sdk` scene located in the `ContentOptional/Scenes` folder using the Project tab. Alternatively, press `Open main scene` in the `Getting Started` window. You should see new objects in the Hierarchy tab, like on the screenshot above.
+To switch to the full toolkit, open the extended scene. Open the `game_extended_sdk` scene located in the `ContentOptional/Scenes` folder using the Project tab. Alternatively, press `Open main scene` in the `Getting Started` window. You should see new objects in the Hierarchy tab, like on the screenshot below:
+
+![t4_03_scene.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t4_03_scene.png)
 
 With this completed, you're all set! The Editor will remember the opened scene and will continue to use it on startup. You will have access to the level editor, item previews, region previews and more!

@@ -37,25 +37,23 @@ You can also embed more links if the URL field above is not enough:
 - [url=www.google.com][u]Example text[/u][/url]
 ```
 
-## User folder & Mods folder
-Phantom Brigade stores all user data (including installed mods) in <b>AppData/Local/PhantomBrigade</b>. This user folder is where you'll find saves, settings & screenshots. Mods can be installed into the <b>PhantomBrigade/Mods</b> folder*. This folder is automatically created when you start the game.
-
-You can check out the contents of the User folder and the User mods folder by clicking the respective button below.
-
-> * with an exception of Steam Workshop subscriptions
-
 ## Export to user folder
+For now, your mod exists as only a project folder and doesn't make any changes to the game. For a start, it might be good to give it a spin to check whether the mod is recognized by the game and to see how your metadata looks in the ingame mod menu. To do that, you'll need to export your mod project into the user mod folder.
+
+Phantom Brigade stores all user data (including installed mods) in <b>AppData/Local/PhantomBrigade</b>. This user folder is where you'll find saves, settings & screenshots. Mods are installed into the <b>PhantomBrigade/Mods</b> folder (with an exception of Steam Workshop subscriptions). This folder is automatically created when you start the game.
+
+You can copy the files and folders manually, but it's much more convenient to click the "Export to user" button in project inspector. The SDK will scan your mod project, create a new folder under the user Mods folder based on your ID and will copy all the necessary files over. Give it a try by pressing the `Export to user` button here:
+
 ![t1_04_export.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t1_04_export.png)
 
-For now, your mod exists as only a project folder and doesn't make any changes to the game. Still, it might be good to give it a spin to check whether the mod is recognized by the game and see how your metadata looks in the ingame mod menu. 
-
-To do that, you'll need to export your mod project into the user Mods folder.
-
-You can copy the files and folders manually, but it's much more convenient to click the "Export to user" button in project inspector. The SDK will scan your mod project, create a new folder under the user Mods folder based on your ID and will copy all the necessary files over. Give it a try.
-
 ## Playing
-![t1_05_ingame.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t1_05_ingame.png)
 
 With your mod now installed, it should be discovered and automatically enabled the next time you start the game. You can verify this by opening the Mods screen in the main menu. You should see the Mod ID as well as the name and description you've entered into metadata on that screen.
 
+![t1_05_ingame.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t1_05_ingame.png)
+
 Now that you know the basics, it's time to make your mod do something. For now, it's just a metadata file, which has no effects on its own. To change the game, you'll need to include some content. Mods support quite a lot of different content types so check out the rest of the tutorials to learn how to add some of these content types to your mod.
+
+## Further reading
+- [[External-projects]]
+- [[Config-modifications]]

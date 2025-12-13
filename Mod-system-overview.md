@@ -70,6 +70,9 @@ Refer to the [[Config modifications|Config-modifications]] to learn about making
 
 ![mod_content_edits_02.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mod_content_edits_02.png)
 
+- Metadata flag: `includesConfigOverrides`
+- Folder: `ConfigOverrides/`
+
 This content type allows for much more fine grained modifications resistant to multiple mods modifying the same file, file changing shape when game is updated etc.
 
 * On the surface it looks similar to config overrides: duplicate parts of Configs folder hierarchy under `Mods/[ModName]/ConfigEdits` and put your .yaml matching path/name of existing
@@ -130,3 +133,41 @@ Full set of supported operation tags:
 The set of supported operations is subject to change. However, if you encounter a case warranting large changes to the config edit system (e.g. if you need ability to parse complex data types), consider trying to implement what you're after using libraries, not config edits. 
 
 Refer to the [[Config editing system|Config-editing-system]] to learn about making this type of modification with the SDK.
+
+# Libraries
+
+![mod_content_libraries_01.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mod_content_libraries_01.png)
+
+- Metadata flag: `includesLibraries`
+- Folder: `Libraries/`
+
+This is a very powerful type of mod content enabled by C#/Unity's reliance on editable interpreted language (IL): ability to load libraries that can patch game logic and execute new code.
+
+* This feature is partially enabled by a popular library called [Harmony](https://harmony.pardeike.net/) - we've already been using it, but for internal needs, like patching Unity Editor UI
+* It is recommended that you read [Harmony documentation](https://harmony.pardeike.net/articles/intro.html) if you're a programmer interested in creating a library mod.
+* The mod system tries to discover all assemblies in Libraries folder, like `Mods/[ModName]/Libraries/MyLibrary.dll`
+* It then fetches types from that assembly and tries to find a class inheriting from special type `ModLink` - if found, it's instantiated, filled with data, and has a special entry method invoked
+* `ModLink` provides an entry point to modders: you can declare an override to `OnLoad` method in it, executing arbitrary code; you get access to full mod metadata (so you know where you are, what mod you're in, what other mods are loaded) and access to the Harmony patcher object, allowing you to modify code in PB.
+
+![mod_content_libraries_02.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mod_content_libraries_02.png)
+
+General setup of a new library goes as follows:
+
+* Create a .NET Class Library (.dll) project in Visual Studio Community, Rider or other .NET IDE, targeting .NET Framework 4.7.2
+* Add the following references to it from your install folder (e.g. `SteamGames/Phantom Brigade/PhantomBrigade_Data/Managed/`):
+  * `0Harmony.dll`
+  * `Assembly-CSharp.dll`
+  * `Assembly-CSharp-firstpass.dll`
+  * `Entitas.dll`
+  * `System.dll`
+  * `UnityEngine.dll`
+* Create a `ModLink.cs` file
+* In it, wrap everything in your own custom namespace, ideally matching the `id` field in your `metadata.yaml` , e.g. `ModTest`
+* Declare a class inheriting from type `ModLink`, e.g. public class `ModTestLink : ModLink`
+  * In that class, declare an override method OnLoad with this signature: `public override void OnLoad (Harmony harmonyInstance)`
+  * If needed, implement any custom logic originating from this starting point. For instance, you have access to `metadata` field that can tell you what folder you're working with, what mod is this library loaded in, etc; access `ModManager.loadedMods` to interact with other mods, access any game classes, perform custom patching procedures using `Harmony` object passed into the method etc.
+* Declare a plain class called `Patches`
+  * Declare any number of subclasses annotated with Harmony patch attributes within that class, for example: `[HarmonyPatch (typeof (PhantomBrigade.GameController), MethodType.Normal), HarmonyPatch ("Initialize")]`
+  * All of these patches will be applied automatically unless you declare `OnLoad` override and comment out `base.OnLoad (harmonyInstance)` call in it.
+* Build the .dll, place it in Libraries folder of your mod
+* You are free to get into the logic setting up scenario units and changing how they are generated. You are also free to override how post-deserialization code in some data container works, changing how weapon efficiency is explained to AI, you are free to prefix, postfix or entirely replace any method you want modified - sky's the limit. Most mods changing logic or implementing new systems in Unity games such as Rimworld, Oxygen not Included, KSP and others operate on a similar principle.

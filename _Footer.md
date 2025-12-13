@@ -1,1 +1,1 @@
-Test footer
+The wiki is a work in progress. Please make sure to check the built-in tutorials within the SDK or the modding articles on the official wiki to supplement this page. If you get stuck or experience a bug, please don't hesitate to ask questions in the #phantom-modding channel of the official Discord server. We can't wait to see what you create!

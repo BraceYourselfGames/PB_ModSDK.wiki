@@ -28,7 +28,14 @@ If you'd like to see the contents of that folder, click the folder icon to the r
 
 The first thing you'll need to edit as a mod developer is the metadata. This is a set of fields that helps the game make sense of the mod and present it to the player. It contains everything from player facing name, description and version to compatibility restrictions, flags telling the game about the included changes and even an accent color displayed in the mod menu.
 
-Try filling in a name, adjust the description to your liking, link to your page if you'd like. Once you're happy with the metadata, click Save on top of the project.
+Try filling in a name, adjust the description to your liking, link to your page if you'd like. Make sure to set `Game Version Min` to `2.0` (your mod won't be loaded by PB 2.0 otherwise). Once you're happy with the metadata, click Save on top of the project. Here's a quick example of description syntax:
+
+```
+Enter your description here. You can use some BBCode tags here, such as [b]bold[/b], [i]italic[/i] and [u]underlined[/u] text.
+
+You can also embed more links if the URL field above is not enough:
+- [url=www.google.com][u]Example text[/u][/url]
+```
 
 ## User folder & Mods folder
 Phantom Brigade stores all user data (including installed mods) in <b>AppData/Local/PhantomBrigade</b>. This user folder is where you'll find saves, settings & screenshots. Mods can be installed into the <b>PhantomBrigade/Mods</b> folder*. This folder is automatically created when you start the game.

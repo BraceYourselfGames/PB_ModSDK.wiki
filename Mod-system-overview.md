@@ -72,4 +72,60 @@ Refer to the [[Config modifications|Config-modifications]] to learn about making
 
 This content type allows for much more fine grained modifications resistant to multiple mods modifying the same file, file changing shape when game is updated etc.
 
+* On the surface it looks similar to config overrides: duplicate parts of Configs folder hierarchy under `Mods/[ModName]/ConfigEdits` and put your .yaml matching path/name of existing
+* However, the content of these files is different. Internally, these files have a different structure. Instead of duplicating real config of the same name at the same path, they store a list of changes. The edit config allows you request removal or, what's more exciting, allow you to edit individual fields and collection entries on a config of the same name.
+* This is a big game changer for config mods. One of the big pain points in modding is conflicts between different mods modifying same file and the need to constantly update the modified copy of extracted file every time developers update a game. For instance, our `simulation.yaml` contains hundreds of parameters, and many different mods will definitely want to modify it, whether it's to change allowed squad size of physics settings or loot generation multipliers.
+* Ordinarily, the changes have to be merged manually and turned into a separate compilation mod - there is no other way to let multiple mods changing the same file coexist. With this feature, one mod can have a single line `simulation.yaml` file modifying a line called `squadSize` and another can have `simulation.yaml` describing changes to couple other fields - and every change will be seamlessly merged. It's as if every single collection entry or field in our configs is a separate .yaml or a separate folder, allowing for very targeted changes.
+* Another good example is a request to change squad size frequently popping up in our modding channel. Without this feature, it requires maintaining full copies of every single scenario in the game and a copy of global simulation settings file, which is not nice and blocks an uncountable number of other possible mods related to these files. With the config edit feature, squad size mod will not conflict with much else and requires no updates when we edit simulation config or scenarios in a new release.
+
+The format of these edit configs is relatively simple. The main limitation is that a path needs to be entered for every individual edit. There is no support for multiline edits such as declaring a whole object at once. Key elements of each ConfigEdit config:
+
+* Set `removed` to `true` to remove targeted config from the game (for instance, if your mod replaces parts of the arsenal and needs to remove built-in weapons from the game)
+* Fill `edits` field to perform fine grained changes in targeted config
+  * Each line must begin with `- `, just like any serialized `List<T>` in other configs.
+  * Each line must be wrapped in `'` quotation marks, like so: `- 'hidden: true'`. This enables you to use reserved characters anywhere within the line.
+  * Each edit consists of two sides separated by a colon `:` - left side is a path, and right side is a value
+    * For top level fields, the path is just the field name. For instance, to modify a top level field named `squadSize` to a value of `3` you can just type: `- 'squadSize: 3'`.
+    * Some fields are nested within other fields - to reach them, include all steps into the path, separated by full stops `.` - for instance, here is a modification to a field nested 1 level deep: `- 'customPlayerSlot.spawnTagsUsed: true'`.
+    * You can even access collections as if keys in dictionaries or indexes in lists were field names, like so: `- 'states.no_hostiles.visible: false'` (`no_hostiles` is a dictionary key here); `unitChecks.0.value: 1` (`0` is a list index here!)
+  * You can repeat edits with same path multiple times, since the `edits` field is not a dictionary. For instance, it's totally fine to modify a `tags` collection on some config (e.g. removing something) and then modify it again further down (e.g. to add something)
+* The set of value types that can be parsed is for now limited to the following set:
+  * `string`, `bool`, `int` , `float`, `Vector2`, `Vector3`, `Vector4`
+  * For string fields, right-side value will be used as is
+  * For bools, it will be parsed using equality to `true`
+  * For floats and integers, refer to expected string format in C# documentation for `int.TryParse` and `float.TryParse`. An example would be `6`, `8.62` etc.
+  * For vectors, the expected format is a correct number of floats in expected float format, separated by commas and wrapped by parentheses. An example would be `(3.1, 4, 7.2)` etc.
+  * However, not every case requires parsing. For instance, what if all you want to do is fill a field with a default value, e.g. fill a reference field with a fresh instance of its type? There is a special reserved keyword for doing so, `!d` (for “default”). Use it like so: `- 'customExitBehaviour: !d'`
+
+For normal fields, the following operations are supported:
+* Overwriting a value with specified new value
+  * - ‘field: 7’ - overwrite field named fieldwith value of 7
+* For List<T>, the following operations are supported:
+  * Overwriting a value with specified new value
+    * - ‘list.4: 7’ - overwrite index 4 in list named listwith value of 7
+  * Adding a new value at specified index:
+    * - ‘list.0: 7 !+’ - insert value of 7 to the very beginning of the list
+    * - 'list.8: 7 !+' - insert value of 7 to index 8 (if list has more entries) or just to the very end of the list (if list has fewer entries than 8)
+  * Removing a specified index:
+    * - 'list.3: !- - remove entry at index 3
+* For HashSet<string>, the following operations are supported:
+  * Adding a value:
+    * - 'tags: context_facility !+' - attempt to insert the string context_facility to the hash set tags
+  * Removing a value:
+    * - 'tags: context_fort !-' - attempt to remove the string context_fort from the hash set
+* For Dictionary<T>, the following operations are supported:
+  * Overwriting a value with specified new value
+    * - ‘dictionary.existing_key: true’ - overwrite value at key existing_keyin dictionary named dictionary with value of true
+  * Adding a new entry:
+    * - ‘dictionary.new_key: true !+’ - attempt to insert value of true with new key new_key into the dictionary
+  * Removing an entry:
+    * - 'dictionary.existing_key: !- - attempt to remove the entry with key existing_key
+Full set of supported operation tags:
+* !+ - add new entry
+* !- - remove entry
+* !d - set to default value (for reference types - a new instance, not null)
+* !n - set to null
+
+The set of supported operations is subject to change. However, if you encounter a case warranting large changes to the config edit system (e.g. if you need ability to parse complex data types), consider trying to implement what you're after using libraries, not config edits. 
+
 Refer to the [[Config editing system|Config-editing-system]] to learn about making this type of modification with the SDK.

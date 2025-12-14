@@ -35,12 +35,17 @@ Once you're certain which assets you'd like to include in your mod, you can star
 
 ![t5_05_file.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_05_file.png)
 
+Important note: if your asset consists of multiple files that are dependencies, you might not need to link these files separately. For example, if you have a prefab with a mech armor, and that prefab contains several MeshRenderer components, and these components reference meshes and materials, and these materials reference textures and shaders, etc... you do not need to individually link all of these files in the mod config. Simply link the top level prefab. The AssetBundle compilation process scans the entire project for dependencies and pulls in everything related to the selected file, no matter how long the dependency chain is.
 
+## Exporting your mod
 
-## Finalized config
-![t5_09_links_finalized.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_09_links_finalized.png)
+There is nothing special you need to do to export the AssetBundles you declared in the mod config. The export might take a few minutes, but it will automatically scan the files you linked and will export the assets into your mod. We recommend testing with the `Export to user` option first, since that option will let you see the exported file structure and will let you test the result in the game without waiting for the Workshop to refresh. If there are no issues, you should see the AssetBundles folder in your exported mod folder:
 
-Your asset bundle config should look like this now: linking to one or more .prefab files.
+![t9_02_assetbundle_export_top.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t9_02_assetbundle_export_top.png)
+
+To be certain everything is in place, verify the contents of that folder. If the export succeeded, there will always be files matching the names you have selected:
+
+![t9_03_assetbundle_export_in.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t9_03_assetbundle_export_in.png)
 
 > This article is a work in progress. Ignore content below this line for now.
 

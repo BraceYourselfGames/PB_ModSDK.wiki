@@ -1,7 +1,5 @@
 Learn how to use the Asset Bundles feature to include custom 3D models into your mods.
 
-> This tutorial is available directly in the SDK under `PB Mod SDK/Getting Started/Tutorials/Custom models`. The SDK version can include interactive elements such as buttons automatically selecting project assets. Make sure you are in the right scene (game_main_sdk or game_extended_sdk). You should see DataModel and ModManager in the Hierarchy window. If you're unsure how to find the right scene, use the scene buttons in the Getting Started window.
-
 # Asset Bundles
 
 Phantom Brigade utilizes the Asset Bundle system provided by Unity to allow mods to sideload arbitrary content (such as prefabs, 3D models, textures and materials). You can check the official Unity documentation on the system here: [Introduction to AssetBundles](https://docs.unity3d.com/6000.3/Documentation/Manual/AssetBundlesIntro.html)

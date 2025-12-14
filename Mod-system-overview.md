@@ -218,7 +218,7 @@ Internally, localization edits are applied every time the game loads language da
 
 Important note: despite its name, the LocalizationEdits system is also utilized for adding new text. A lot of game content like items, pilot traits, interactions, scenarios etc. require localization strings, and new content of these types can be accompanied by new strings through use of the text editing system.
 
-Refer to the [[Including textures|Including-textures]] to learn about making this type of modification with the SDK.
+Refer to the [[Text modifications|Text-modifications]] to learn about making this type of modification with the SDK.
 
 ## Full localizations
 

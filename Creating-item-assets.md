@@ -21,21 +21,21 @@ Your model will automatically turned into a so-called prefab by Unity, allowing 
 Make sure you create a custom prefab per model. You can create a prefab by dragging your FBX from the Project panel into the Scene, then dragging the created instance from the Hierarchy panel back into the project. From there, you can edit your prefab by double-clicking it in project view. Refer to the link below for more information on creating prefabs and Unity objects in general.
 
 ## Asset check: Root component
-Make sure your prefab contains the ItemVisual component attached to the root object. Refer to the manuals about armor and weapons linked above to learn how to configure this component: most importantly, ensure that the Renderers list is filled out and references every mesh in the hierarchy.
+Make sure your prefab contains the `ItemVisual` component attached to the root object. Refer to the manuals about armor and weapons linked above to learn how to configure this component: most importantly, ensure that the Renderers list is filled out and references every mesh in the hierarchy.
 
 ## Asset check: Child objects
-Make sure the prefab has a simple hierarchy with as few child objects as possible. Child objects should only be necessary to host MeshRenderer&MeshFilter components (visible pieces) registered in the Renderer list of ItemVisual root component, or as empty transforms referenced for effects (barrel firing points etc.). Avoid deeply nested hierarchies or hundreds of child objects.
+Make sure the prefab has a simple hierarchy with as few child objects as possible. Child objects should only be necessary to host `MeshRenderer` & `MeshFilter` components (visible pieces) registered in the Renderer list of `ItemVisual` root component, or as empty transforms referenced for effects (barrel firing points etc.). Avoid deeply nested hierarchies or hundreds of child objects.
 
 ## Asset check: Materials
 Make sure the materials used on objects are located in the same folder as the model and the prefab. Verify the materials are using the correct shader "Hardsurface/Parts/Base (mech)". Follow the armor and weapon tutorials linked on top and verify your materials are configured as recommended.
 
 ## Asset check: Textures
-Make sure the import settings on all textures are configured as recommended in the wiki articles. In paricular, make sure that "sRGB (Color Texture" setting is disabled. With this checked, you're ready to proceed to export!
+Make sure the import settings on all textures are configured as recommended in the wiki articles. In particular, make sure that `sRGB (Color Texture` setting is disabled. With this checked, you're ready to proceed to export!
 
 ## Asset check: Mesh import settings
 ![t5_08_import.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_08_import.png)
 
-Make sure all .fbx objects in the Project view have "Read/Write Enabled" flag checked in the import settings. This is very important for allowing these meshes to be accessed by the game.
+Make sure all .fbx objects in the Project view have `Read/Write Enabled` flag checked in the import settings. This is very important for allowing these meshes to be accessed by the game.
 
 ## Mod config & initial testing
 Follow the steps from "Mod config" to "Testing prefab assets" in [[Asset modifications|Asset-modifications]]. Link the ItemVisual prefab in the Asset Bundle definition in the mod config.
@@ -43,4 +43,4 @@ Follow the steps from "Mod config" to "Testing prefab assets" in [[Asset modific
 ## Using the visual
 ![t5_07_attachment.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_07_attachment.png)
 
-With general purpose loading confirmed, you can try using your asset alongside other visuals, in subsystem configs. Modify the "attachments" fields in Subsystem database, entering names of your custom visuals as keys (check out Config Override tutorial). If your custom prefabs are valid item visuals, they'll be registered as "MyBundleName.MyAssetName". You should even be able to use ingame editing commands to add them and experiment with their placement, such as `cr.edit-vis-key`. Check the link below for a list of `cr.edit` console commands facilitating ingame visual editing.
+With general purpose loading confirmed, you can try using your asset alongside other visuals, in subsystem configs. Modify the `attachments` fields in the Subsystem database, entering names of your custom visuals as keys (check out Config Override tutorial). If your custom prefabs are valid item visuals, they'll be registered as `MyBundleName.MyAssetName`. You should even be able to use ingame editing commands to add them and experiment with their placement, such as `cr.edit-vis-key`. Check the link below for a list of `cr.edit` console commands facilitating ingame visual editing.

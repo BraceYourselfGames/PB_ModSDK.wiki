@@ -54,6 +54,7 @@ Mods can include different content types. These are represented by subfolders in
 
 - Metadata flag: `includesConfigOverrides`
 - Folder: `ConfigOverrides/`
+- Refer to the [[Config modifications|Config-modifications]] to learn about making this type of modification with the SDK.
 
 This is the simplest possible type of mod content, quite similar to editing Configs folder directly.
 
@@ -64,14 +65,13 @@ This is the simplest possible type of mod content, quite similar to editing Conf
 * Another example: you can put your own version of global settings config at `Mods/[ModName]/ConfigOverrides/Data/Settings/simulation.yaml`  and it will be the version of global settings game will start using
 * Limitation: Only contents of Data and DataDecomposed folders are supported. We have some other files under Configs that can't be modified with this mod content type for the time being. Applying a mod with config overrides is not a disk operation modifying files in PB/Configs directly; it's an injection operation during loading steps of `DataLinker` and `DataMultiLinker` data managers. The files that can be overwritten, however, are what you'd usually want to modify anyway - other files are a small minority and aren't a good fit for modding (some old binary files, unused configs predating current database system etc).
 
-Refer to the [[Config modifications|Config-modifications]] to learn about making this type of modification with the SDK.
-
 ## Config edits
 
 ![mod_content_edits_02.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mod_content_edits_02.png)
 
 - Metadata flag: `includesConfigOverrides`
 - Folder: `ConfigOverrides/`
+- Refer to the [[Config editing system|Config-editing-system]] to learn about making this type of modification with the SDK.
 
 This content type allows for much more fine grained modifications resistant to multiple mods modifying the same file, file changing shape when game is updated etc.
 
@@ -134,14 +134,13 @@ Full set of supported operation tags:
 
 The set of supported operations is subject to change. However, if you encounter a case warranting large changes to the config edit system (e.g. if you need ability to parse complex data types), consider trying to implement what you're after using libraries, not config edits. 
 
-Refer to the [[Config editing system|Config-editing-system]] to learn about making this type of modification with the SDK.
-
-# Libraries
+## Libraries
 
 ![mod_content_libraries_01.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mod_content_libraries_01.png)
 
 - Metadata flag: `includesLibraries`
 - Folder: `Libraries/`
+- Refer to the [[Including libraries|Including-libraries]] to learn about making this type of modification with the SDK.
 
 This is a very powerful type of mod content enabled by C#/Unity's reliance on editable interpreted language (IL): ability to load libraries that can patch game logic and execute new code.
 
@@ -174,12 +173,11 @@ General setup of a new library goes as follows:
 * Build the .dll, place it in Libraries folder of your mod
 * You are free to get into the logic setting up scenario units and changing how they are generated. You are also free to override how post-deserialization code in some data container works, changing how weapon efficiency is explained to AI, you are free to prefix, postfix or entirely replace any method you want modified - sky's the limit. Most mods changing logic or implementing new systems in Unity games such as Rimworld, Oxygen not Included, KSP and others operate on a similar principle.
 
-Refer to the [[Including libraries|Including-libraries]] to learn about making this type of modification with the SDK.
-
 ## Textures
 
 - Metadata flag: `includesTextures`
 - Folder: `Textures/`
+- Refer to the [[Including textures|Including-textures]] to learn about making this type of modification with the SDK.
 
 This content type allows you to overwrite existing textures or extend the set of available textures:
 
@@ -188,14 +186,13 @@ This content type allows you to overwrite existing textures or extend the set of
 * If a texture doesn't match the requirements game has defined for a given folder, it will be skipped (inspect existing textures in StreamingAssets to determine the required format)
 * If a texture with the same name was already loaded (for a given folder), it will be replaced. If no such name existed before, new texture will be registered under it.
 
-Refer to the [[Including textures|Including-textures]] to learn about making this type of modification with the SDK.
-
 ## Localization edits
 
 ![mod_language_edits.jpg](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mod_language_edits.jpg)
 
 - Metadata flag: `includesLocalizationEdits`
 - Folder: `LocalizationEdits/`
+- Refer to the [[Text modifications|Text-modifications]] to learn about making this type of modification with the SDK.
 
 This type of content payload enables you to add text to the localization database. It is rare (and will be even rare in the future) that data files under `Confgs/Data` and `Configs/DataDecomposed` contain any player facing text, since storing text that way prevents the possibility of localization and easy text modification. Most of the text in the game will eventually be stored in localization database, under `Configs/Text`, split into versions for different languages. This poses a problem to mods, however - if you add a new item, and the text for it is not stored in the main data config, how do you add player facing text for it?
 
@@ -217,8 +214,6 @@ Internally, localization edits are applied every time the game loads language da
 * You can even support multiple localizations and unofficial localizations loaded via other mods - for instance, you can create `MyMod/LocalizationEdits/English/equipment_subsystems.yaml` file to add text to players using English but you can also add a second file at `MyMod/LocalizationEdits/Japanese/equipment_subsystems.yaml` to add support for Japanese localization. Or someone can make a new mod extending your mod, containing localization for a first mod for a specific language.
 
 Important note: despite its name, the LocalizationEdits system is also utilized for adding new text. A lot of game content like items, pilot traits, interactions, scenarios etc. require localization strings, and new content of these types can be accompanied by new strings through use of the text editing system.
-
-Refer to the [[Text modifications|Text-modifications]] to learn about making this type of modification with the SDK.
 
 ## Full localizations
 

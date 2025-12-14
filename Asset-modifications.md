@@ -57,9 +57,25 @@ Navigate to the mech customization screen, open the console and enter the comman
 
 ## Assets with library mods
 
-The assets in AssetBundles can be used for a wide variety of content, but they need to be used - on their own, they are inert. A code mod can grab any asset using the `public UnityEngine.Object GetAsset (string assetBundleName, string assetName)` method in `ModLoadedData` class. You can retrieve an instance of that class for your mod by accessing `ModManager.loadedModsLookup` with your mod ID, for example: `var myModData =  ModManager.loadedModsLookup.TryGetValue (myModID, out var v) ? v : null;`. 
+The assets in AssetBundles can be used for a wide variety of content, but they need to be used - on their own, they are inert. A code mod can grab any asset using the `public UnityEngine.Object GetAsset (string assetBundleName, string assetName)` method in `ModLoadedData` class. You can retrieve an instance of that class for your mod by accessing `ModManager.loadedModsLookup` with your mod ID. 
 
-A retrieved `UnityEngine.Object` can then be used for any purpose. For example, if it is a prefab, it could be cast to `GameObject`, instantiated via `GameObject.Instantiate` and parented to `HQHelperRoot.ins` to add a new decoration to the mobile base scene.
+A retrieved `UnityEngine.Object` can then be used for any purpose. For example, if it is a prefab, it could be cast to `GameObject`, instantiated via `GameObject.Instantiate` and parented to `HQHelperRoot.ins` to add a new decoration to the mobile base scene. Quick example:
+
+```
+var myModData = ModManager.loadedModsLookup.TryGetValue (myModID, out var v) ? v : null;
+if (myModData != null)
+{
+    var myAsset = myModData.GetAsset ("myBundleName", "myAssetName");
+    if (myAsset != null && myAsset is GameObject)
+    {
+        var myPrefab = myAsset as GameObject;
+        var holder = HQHelperRoot.ins.transform;
+        var myInstance = GameObject.Instantiate (myPrefab, holder);
+        myInstance.transform.localPosition = ...
+        ...
+    }
+}
+```
 
 ## Automatic registration
 

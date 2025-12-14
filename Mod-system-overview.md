@@ -192,7 +192,31 @@ Refer to the [[Including textures|Including-textures]] to learn about making thi
 
 ## Localization edits
 
-> Work in progress
+![mod_language_edits.jpg](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mod_language_edits.jpg)
+
+- Metadata flag: `includesLocalizationEdits`
+- Folder: `LocalizationEdits/`
+
+This type of content payload enables you to add text to the localization database. It is rare (and will be even rare in the future) that data files under `Confgs/Data` and `Configs/DataDecomposed` contain any player facing text, since storing text that way prevents the possibility of localization and easy text modification. Most of the text in the game will eventually be stored in localization database, under `Configs/Text`, split into versions for different languages. This poses a problem to mods, however - if you add a new item, and the text for it is not stored in the main data config, how do you add player facing text for it?
+
+For an example, if you're adding a new thruster subsystem, you definitely want it to have a name and a description. But name and description do not come from subsystem config, since the game supports their localization - the game takes the subsystem name like `internal_aux_thruster_mod`, decides on localization keys based on it, like `internal_aux_thruster_mod__name` and `internal_aux_thruster_mod__text` and tries to fetch text using these keys from the appropriate text sector of the loaded language (e.g. `Configs/Text/English/Sectors/equipment_subsystems.yaml`. Without ability to mod these text sectors, your new item can't have a user-facing name/description.
+
+How this type of content can be used is highlighted on the screenshot above, but just in case, here is a step by step overview:
+
+* Lets say your mod contains a new config at `ConfigOverrides\DataDecomposed\Equipment\Subsystems` called `internal_aux_thruster_mod.yaml`. Such a file doesn't exist in the base game - it's a new item, not a modified one. The game can't show any text for it.
+* You find an example of how other subsystems in the game are localized. The easiest two ways are:
+* If you have IL inspection tools like dotPeek or Rider and know how to open game codebase, you can read `ResolveText` methods in a database class you're interested in, and learn what text sector and text key pattern is used for every item
+* Alternatively, you can use an editor like Notepad++ or Sublime Text and search `Configs\Text\English\Sectors` in the game install folder for name of an existing subsystem, like `internal_aux_thruster_hotrod`, to see which sector file such text is stored in and how the text keys are structured.
+* You add another folder to your mod, right next to `ConfigOverrides` folder: `LocalizationEdits`. You put a file into it that declares you want to add 2 new text strings (for name and description) into English localization, into `equipment_subsystems` text sector, because that's where text for subsystems is stored based on your investigation.
+* If you placed everything to the right folder and included the localization edits flag into your mod metadata, you're done - your new item will have new player facing text in game!
+
+Internally, localization edits are applied every time the game loads language database and a registered per language key, which means that:
+
+* Even if you reload a language, the changes are still applied
+* Even if you switch a language, the changes are still applied
+* You can even support multiple localizations and unofficial localizations loaded via other mods - for instance, you can create `MyMod/LocalizationEdits/English/equipment_subsystems.yaml` file to add text to players using English but you can also add a second file at `MyMod/LocalizationEdits/Japanese/equipment_subsystems.yaml` to add support for Japanese localization. Or someone can make a new mod extending your mod, containing localization for a first mod for a specific language.
+
+Important note: despite its name, the LocalizationEdits system is also utilized for adding new text. A lot of game content like items, pilot traits, interactions, scenarios etc. require localization strings, and new content of these types can be accompanied by new strings through use of the text editing system.
 
 Refer to the [[Including textures|Including-textures]] to learn about making this type of modification with the SDK.
 

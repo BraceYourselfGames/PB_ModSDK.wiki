@@ -186,6 +186,16 @@ This content type allows you to overwrite existing textures or extend the set of
 * If a texture doesn't match the requirements game has defined for a given folder, it will be skipped (inspect existing textures in StreamingAssets to determine the required format)
 * If a texture with the same name was already loaded (for a given folder), it will be replaced. If no such name existed before, new texture will be registered under it.
 
+## Asset bundles
+
+![t5_07_attachment.jpg](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_07_attachment.jpg)
+
+- Metadata flag: `includesAssetBundles`
+- Folder: `AssetBundles/`
+- Refer to the [[Creating asset mods|Creating-asset-mods]] to learn about making this type of modification with the SDK.
+
+This content type allows you to sideload Asset Bundles: packaged Unity Engine content like prefabs and 3D models. The sideloaded assets can be used by library mods or (if belong to some known types) be automatically picked up by the game. Check the article above and the [Introduction to Asset Bundles](https://docs.unity3d.com/6000.3/Documentation/Manual/AssetBundlesIntro.html) article in the Unity documentation to learn more.
+
 ## Localization edits
 
 ![mod_language_edits.jpg](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mod_language_edits.jpg)

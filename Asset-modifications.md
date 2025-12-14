@@ -8,6 +8,13 @@ Phantom Brigade utilizes the Asset Bundle system provided by Unity to allow mods
 
 You can use the Mod SDK to prepare Unity content for your mod, and reference it in your mod config. If everything is set up correctly, this will allow the mod manager to generate AssetBundle files when exporting your mod. Let's go over setting up a simple AssetBundle mod.
 
+## Choosing an asset
+We recommend using a simple Prefab as your first test asset. It could contain a simple cube or a random 3D model you have access to. You can try creating custom mech armor or landscapes later on, but it's good to confirm that all the fundamentals work as expected before moving to more complex assets with more potential issues. If you're unsure how to create a Prefab in the SDK project, check out the [Creating Prefabs](https://docs.unity3d.com/2020.3/Documentation/Manual/CreatingPrefabs.html) article in the Unity docs.
+
+The important first step is to ensure that anything you are planning to include in a mod is located under the Assets folder in the SDK project, visible to Unity. We strongly recommend using the `Assets/User/` folder: it is ignored by Git and files placed in it will not be flagged as a modification by version control. Here's an example of a Prefab in a correct location in the project:
+
+![t9_01_asset_location.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t9_01_asset_location.png)
+
 ## Mod config
 To start using your custom assets, first add the Asset Bundle block to your mod project. Click the "assetBundles" option in the bottom right component dropdown.
 
@@ -19,21 +26,16 @@ After adding the new section, you'll see a list. Let's add a new bundle entry to
 ![t5_02_list.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_02_list.png)
 
 ## Naming a bundle
-Each bundle is an archive with one or more assets that the game can access by name. In the new entry you have added, enter a name. Try to pick one that will not cause collisions with existing asset names and will be convenient to use.
+Each bundle is an archive with one or more assets that the game can access by name. In the new entry you have added, enter the bundle name. Try to pick one that will not cause collisions with bundles in other mods (for example, include a prefix unique to your mod). It's worth keeping the name of the bundle short (to make debugging commands and config references easier to type).
 
 ![t5_03_name.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_03_name.png)
 
-## Choosing an asset
-We recommend using a simple Prefab as your first test asset. It could contain a simple cube or a random 3D model you have access to. You can try creating custom mech armor or landscapes later on, but it's good to confirm that all the fundamentals work as expected before moving to more complex assets with more potential issues. If you're unsure how to create a Prefab in the SDK project, check out the [Creating Prefabs](https://docs.unity3d.com/2020.3/Documentation/Manual/CreatingPrefabs.html) article in the Unity docs.
-
-The important first step is to ensure that anything you are planning to include in a mod is located under the Assets folder in the SDK project, visible to Unity. We strongly recommend using the `Assets/User/` folder: it is ignored by Git and files placed in it will not be flagged as a modification by version control. Here's an example of a Prefab in a correct location in the project:
-
-![t9_01_asset_location.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t9_01_asset_location.png)
-
 ## Linking a file
+Once you're certain which assets you'd like to include in your mod, you can start linking them in the bundle definition in the mod config. Click the `+` button on the `Files` list to create new entries, then click the folder icon to open the file picker dialog. As mentioned before, make sure that the asset is located within the SDK project, ideally under the `Assets/User/` folder.
+
 ![t5_05_file.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_05_file.png)
 
-Add an entry to the file list of your bundle and select one or more ItemVisual prefabs. You're all done! The next export of your build will include custom 3D assets.
+
 
 ## Finalized config
 ![t5_09_links_finalized.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_09_links_finalized.png)

@@ -86,6 +86,11 @@ The game scans every loaded asset bundle to find if any assets within match a fe
 
 ![t5_07_attachment.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_07_attachment.png)
 
+## Further reading
+
+- [[Creating landscape assets|Creating-landscape-assets]]
+- [[Creating item assets|Creating-item-assets]]
+
 > This article is a work in progress. Ignore content below this line for now.
 
 ***

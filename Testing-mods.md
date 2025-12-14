@@ -1,6 +1,6 @@
 ## Developer mode
 
-The developer mode is essential for developing and testing mods. It unlocks access to the console with hundreds of different commands (opened with ~), developer tooltips (located in the corner of briefing, item info, unit info and many other panels) and some developer menus (mainly Num 7, Num 8 and Num 9 in combat).
+The developer mode is essential for developing and testing mods. It unlocks access to the console with hundreds of different commands (opened with `~`), developer tooltips (located in the corner of briefing, item info, unit info and many other panels) and some developer menus (mainly Num 7, Num 8 and Num 9 in combat).
 
 To permanently enable developer mode, do the following:
 

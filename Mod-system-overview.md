@@ -188,7 +188,7 @@ This content type allows you to overwrite existing textures or extend the set of
 
 ## Asset bundles
 
-![t5_07_attachment.jpg](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_07_attachment.jpg)
+![t5_07_attachment.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_07_attachment.png)
 
 - Metadata flag: `includesAssetBundles`
 - Folder: `AssetBundles/`

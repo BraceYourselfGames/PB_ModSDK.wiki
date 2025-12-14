@@ -3,22 +3,20 @@ Learn how to add new text or modify existing text. Change how the game labels ce
 > This tutorial is available directly in the SDK under `PB Mod SDK/Getting Started/Tutorials/Text edits`. The SDK version can include interactive elements such as buttons automatically selecting project assets. Make sure you are in the right scene (game_main_sdk or game_extended_sdk). You should see DataModel and ModManager in the Hierarchy window. If you're unsure how to find the right scene, use the scene buttons in the Getting Started window.
 
 ## Text options
+By now you have probably noticed how every collection database has separate buttons for loading and saving text. Looking at the configs directly, we can see how they never contain the text you see in the database inspectors and in the game. So, where is that text coming from, and how do you modify it?
+
 ![t7_01_overview.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t7_01_overview.png)
 
-By now you have probably noticed how every collection database has separate buttons for loading and saving text.
+To facilitate localization, we store text separately from data. Based on the name of the config and its database (as well as selected language), the game automatically resolves text to display to the player.
 
-## Text separation
 ![t7_02_storage.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t7_02_storage.png)
 
-Looking at the configs directly, we can see how they never contain the text you see in the database inspectors and in the game. So, where is that text coming from, and how do you modify it?
-
-To facilitate localization, we store text separately from data. Based on the name of the config and its database (as well as selected language), the game automatically resolves text to display to the player. If you're interested in inspecting the source files involved in this, check Configs/TextLibrary. The data hierarchy goes like this:
-
+If you're interested in inspecting the source files involved in this, check Configs/TextLibrary. The data hierarchy goes like this:
+```
 Language (e.g. English)
 └ Sector (e.g. subsystems)
    └ Text entry (e.g. name of the heavy MG)
-
-With this in mind, let's learn how to modify this text.
+```
 
 ## Config editing mode
 ![t7_03_entry.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t7_03_entry.png)

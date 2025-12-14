@@ -1,7 +1,3 @@
-Learn how to use the Asset Bundles feature to include custom 3D models into your mods.
-
-# Asset Bundles
-
 Phantom Brigade utilizes the Asset Bundle system provided by Unity to allow mods to sideload arbitrary content (such as prefabs, 3D models, textures and materials). You can check the official Unity documentation on the system here: [Introduction to AssetBundles](https://docs.unity3d.com/6000.3/Documentation/Manual/AssetBundlesIntro.html)
 
 You can use the Mod SDK to prepare Unity content for your mod, and reference it in your mod config. If everything is set up correctly, this will allow the mod manager to generate AssetBundle files when exporting your mod. Let's go over setting up a simple AssetBundle mod.

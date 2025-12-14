@@ -1,4 +1,4 @@
-This article will go over setting up 3D assets for item models in the SDK Unity project. Make sure to read the [[Asset modifications|Asset-modifications]] article before proceeding. Please refer to these articles for more details on 3D model structure - the following sections assume you already have a ready for use 3D model and all of its dependencies:
+This article will go over setting up 3D assets for item models in the SDK Unity project. Make sure to read the [[Creating asset mods|Creating-asset-mods]] article before proceeding. Please refer to these articles for more details on 3D model structure - the following sections assume you already have a ready for use 3D model and all of its dependencies:
 
 - [Mech armor](https://wiki.braceyourselfgames.com/en/PhantomBrigade/Modding/official-mech-armor-modding)
 - [Weapons & other items](https://wiki.braceyourselfgames.com/en/PhantomBrigade/Modding/official-custom-weapon-assets)

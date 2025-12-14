@@ -47,6 +47,14 @@ To be certain everything is in place, verify the contents of that folder. If the
 
 ![t9_03_assetbundle_export_in.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t9_03_assetbundle_export_in.png)
 
+## Testing prefab assets
+
+If the files are in place, it's time to test the prefab asset in the game. First, make sure you're in developer mode. Check the [[Testing mods|Testing-mods]] article if you aren't sure how to enable it. Next, confirm there are no errors displayed by the mod system on startup. Then, you can proceed to the next step: validating whether your asset is loading correctly.
+
+Navigate to the mech customization screen, open the console and enter the command `mods.asset-preview-prefab MyModName MyBundleName MyAssetName`. The arguments are (in order) your mod ID, the name you gave to the bundle and the name of the prefab. If all is right, you should see the asset floating in front of the player mech, like on the screenshot below:
+
+![t5_06_ingame.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_06_ingame.png)
+
 > This article is a work in progress. Ignore content below this line for now.
 
 ***

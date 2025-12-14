@@ -55,6 +55,21 @@ Navigate to the mech customization screen, open the console and enter the comman
 
 ![t5_06_ingame.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_06_ingame.png)
 
+## Assets with library mods
+
+The assets in AssetBundles can be used for a wide variety of content, but they need to be used - on their own, they are inert. A code mod can grab any asset using the `public UnityEngine.Object GetAsset (string assetBundleName, string assetName)` method in `ModLoadedData` class. You can retrieve an instance of that class for your mod by accessing `ModManager.loadedModsLookup` with your mod ID, for example: `var myModData =  ModManager.loadedModsLookup.TryGetValue (myModID, out var v) ? v : null;`. 
+
+A retrieved `UnityEngine.Object` can then be used for any purpose. For example, if it is a prefab, it could be cast to `GameObject`, instantiated via `GameObject.Instantiate` and parented to `HQHelperRoot.ins` to add a new decoration to the mobile base scene.
+
+## Automatic registration
+
+The game scans every loaded asset bundle to find if any assets within match a few content types, and automatically registers suitable finds for easy use. These assets are:
+
+- Prefabs with root `ItemVisual` component: unit part visuals (mech armor, weapon parts). Automatically registered in the visual system under `AssetBundleName/PrefabName` key. These keys can be used in `attachments` collections in the Subsystem database.
+- Prefabs with `OverworldLandscapeRoot` component: overworld landscapes. Automatically registered in the landscape system under the key filled in the `key` field on the component. These keys can be used in the `landscapeKey` field in the ProvinceLandscapes database.
+
+![t5_07_attachment.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_07_attachment.png)
+
 > This article is a work in progress. Ignore content below this line for now.
 
 ***

@@ -36,6 +36,8 @@ Finally, let's take a look at the textures. The main textures used by majority o
 
 Now that we know what assets we need (meshes and textures), we can look into ways to make them using external software like Gaea 2. Once we're done with the assets, we'll return to the SDK to continue setting up the landscape.
 
+***
+
 # Creating assets in Gaea 2
 
 ![t11_05_gaea0.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_05_gaea0.png)
@@ -68,6 +70,18 @@ Finally, check the terrain resolution on top of the main window. If you're using
 
 # Setting up the nodes
 
+With the initial setup done, let's create a very minimal node graph. Our goal here is to learn what it takes to generate all the necessary assets, so we'll keep the node graph simple and focus on its outputs, not on producing a particularly complex terrain. You can always extend the graph later to give it a more intricate shape and texture.
+
+![t11_06_nodes1.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes1.png)
+![t11_06_nodes2.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes2.png)
+![t11_06_nodes2.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes2.png)
+![t11_06_nodes2.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes2.png)
+![t11_06_nodes2.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes2.png)
+![t11_06_nodes2.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes2.png)
+![t11_06_nodes2.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes2.png)
+...
+
+*** 
 ...
 
 # Configuring the landscape

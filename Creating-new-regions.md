@@ -68,9 +68,11 @@ Finally, check the terrain resolution on top of the main window. If you're using
 
 ![t11_05_gaea5.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_05_gaea5.png)
 
-# Setting up the nodes
+## Node graph: Terrain shape
 
-With the initial setup done, let's create a very minimal node graph. Our goal here is to learn what it takes to generate all the necessary assets, so we'll keep the node graph simple and focus on its outputs, not on producing a particularly complex terrain. You can always extend the graph later to give it a more intricate shape and texture.
+With the initial setup done, let's create a very minimal node graph. Our goal here is to learn what it takes to generate all the necessary assets, so we'll keep the node graph simple and focus on its outputs, not on producing a particularly complex terrain. You can always extend the graph later to give it a more intricate shape and texture. 
+
+> Quick reminder: you can select a node and press `F` to force Gaea to render it in the viewport. If you can't see the output of a given node, make sure you're not focusing another node, select the one you want to see and press `F`. You can exit focus mode by pressing `F` again.
 
 To start, create a simple `Mountain` node. Click the `Autolevel` button at the bottom to make the mountain span 100% of height range of the terrain. Set its scale to 0.25 to leave some flat ground for players to drive on. Then, add another node called `Rugged`: it will be a layer that adds visual interest to the flat area around the mountain. The graph should look like this:
 
@@ -90,16 +92,39 @@ Next, let's add a `Rivers` node to the chain. Rivers are a great way to break up
 
 Next, we need to set up portals. As the graph grows, you will have a large number of places that need the height of the terrain or depth of the water as inputs. You can keep dragging connection lines between outputs and inputs, but the graph can quickly start looking like spaghetti and will become harder to read. The portals are essentially variables. You can turn any output port into a named variable and make any input port read that variable, resulting in a much neater graph.
 
-To start, create `Adjust` nodes (shortcut `fx`) connected to the `Out` node and `Depth` outputs of the `Rivers` node.
+To start, create `Adjust` nodes (shortcut `fx`) connected to the `Out` node and `Depth` outputs of the `Rivers` node (toggle `Autolevel` on the `Adjust` node connected to `Depth` to make it a useful 0-1 mask for water). Once these `Adjust` nodes are created, select them, press `F2` to rename them and name them `Height` and `RiverDepth` respectively. The variable names are based on the name of the node they start at, so naming them is an important step. Once the names are set up, select each node, press `P` to enter portal menu and press `Convert to Portal > Out` to turn the output node into a portal (variable):
 
 ![t11_06_nodes5.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes5.png)
+
+If everything was done right, you should see this in your graph, with `Out` ports of both nodes lit up to indicate they've been turned into portals:
+
 ![t11_06_nodes6.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes6.png)
+
+## Node graph: Texturing
+
+Next, let's move onto texturing this landscape. To start, create a `TextureBase` node. It provides a foundation for painting that other color nodes can rely on. To make the node work, you'll need to give it terrain height as an input. Select the node, press `P`, choose `Connect to Portal > In` and you're done:
+
 ![t11_06_nodes7.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes7.png)
+
+Next, create a `SatMap` node linking to the `TextureBase` node. `SatMaps` are a powerful way to color your terrain: they use a lookup table that can turn a grayscale mask into color resembling real-world satellite images. Focus the `SatMaps` node with `F` and play with the different options until you find the right look. You can also adjust settings in the `TextureBase` if you'd like to adjust with how how much influence different features like erosion flows or ridges have on the color.
+
 ![t11_06_nodes8.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes8.png)
+
+The next step is blending your colors. Let's keep it simple and simply blend your `SatMap` based color with a fixed color for the rivers. Create a `Mixer` node: this is a powerful tool for compositing different colors, similar to layer menu in Photoshop. Connect the `In` input port to your SatMap (this is similar setting the Background layer in Photoshop). Press `P` and connect the `Terrain` input port to the `Height` portal variable you created earlier.
+
+The mixer starts with a single layer as an example. Select that layer in the mixer inspector. Set its masking mode to `None` (not `Height` or `Slope`). In the graph, create a `Constant` node, set it to `Color` mode and give it a dark blue color. Connect that `Constant` to `Layer 1` input port on the mixer. Finally, select the mixer, press `P` and connect the `Layer 1 Mask` input port to the `RiverDepth` portal variable you've created earlier. You should get a result that looks like this, with rivers overlaid on top of your original colors.
+
 ![t11_06_nodes9.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes9.png)
+
+You can keep creating more `TextureBase` + `SatMap` nodes and can keep adding layers to the mixer to create very complex looks. The mixer allows you to quickly mask layers by slope and height, so it's easy to set up differently colored cliff faces, greenery in the low lying areas, snow capped peaks etc. But we'll move on to the last type of texture treatment for now: adding ambient occlusion.
+
+Create an `AO` node. Use the `P` to give it `Height` portal variable as input. Create a `Combine` done and combine the output port of the mixer with the output port of the `AO` node. Set `Combine` node mode to `Multiply`. You should end up with something like this:
+
 ![t11_06_nodes10.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes10.png)
+
+With base color, water color and shadows in place, you have a very respectable looking terrain that can be expanded into a much more complex graph later on. For now, we need to move on to setting up export nodes. The graph you should end up with by this point would look like this:
+
 ![t11_06_nodes11.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes11.png)
-...
 
 *** 
 ...

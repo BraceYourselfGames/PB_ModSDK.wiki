@@ -72,10 +72,26 @@ Finally, check the terrain resolution on top of the main window. If you're using
 
 With the initial setup done, let's create a very minimal node graph. Our goal here is to learn what it takes to generate all the necessary assets, so we'll keep the node graph simple and focus on its outputs, not on producing a particularly complex terrain. You can always extend the graph later to give it a more intricate shape and texture.
 
+To start, create a simple `Mountain` node. Click the `Autolevel` button at the bottom to make the mountain span 100% of height range of the terrain. Set its scale to 0.25 to leave some flat ground for players to drive on. Then, add another node called `Rugged`: it will be a layer that adds visual interest to the flat area around the mountain. The graph should look like this:
+
 ![t11_06_nodes1.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes1.png)
+
+Next, let's combine both features we made into one terrain. Create a `Combine` node and connect `Mountain` and `Rugged` to it. This is a very common operation and you can speed it up by simply dragging from one `Out` port to another `Out` port. To keep things simple, keep `Ratio` at `0.50`, keep blend mode at `Blend` and just add `Autolevel` at the bottom to keep the terrain tall. If you're interested in more precise mixing, try `Hypotenuse` and other blend modes later on:
+
 ![t11_06_nodes2.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes2.png)
+
+Next, let's add an `EasyErosion` node and connect the `Combine` output port to it. Our goal here is to go through each common node type, so particular settings do not matter, but `Simple` mode on `EasyErosion` is a quick way to get an appealing eroded terrain. If you're interested in fine tuning erosion, consider `Erosion2` node. The graph should look like this once you're done:
+
 ![t11_06_nodes3.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes3.png)
+
+Next, let's add a `Rivers` node to the chain. Rivers are a great way to break up the landscapes: water catching the light makes the terrain much more believable and stops it from looking like a matte plastic model. The specific settings do not matter for now:
+
 ![t11_06_nodes4.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes4.png)
+
+Next, we need to set up portals. As the graph grows, you will have a large number of places that need the height of the terrain or depth of the water as inputs. You can keep dragging connection lines between outputs and inputs, but the graph can quickly start looking like spaghetti and will become harder to read. The portals are essentially variables. You can turn any output port into a named variable and make any input port read that variable, resulting in a much neater graph.
+
+To start, create `Adjust` nodes (shortcut `fx`) connected to the `Out` node and `Depth` outputs of the `Rivers` node.
+
 ![t11_06_nodes5.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes5.png)
 ![t11_06_nodes6.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes6.png)
 ![t11_06_nodes7.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes7.png)

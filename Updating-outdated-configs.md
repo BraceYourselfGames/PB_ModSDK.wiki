@@ -24,6 +24,6 @@ The import process will ask you to make a few choices depending on the subfolder
 
 # Version control
 
-We very strongly recommend using version control (e.g. Git) for your mods, as it can greatly simplify the upgrade process and guarantee that every change gets tracked. Refer to [[External projects|External-projects]] to learn how to set up and external mod project folder. Using Git or other forms of version control will let you see what changed in the Configs folder with each Phantom Brigade update, allow you to manually merge the changes from your mod without using the export/import workflow etc.
+We very strongly recommend using version control (e.g. Git) for your mods, as it can greatly simplify the upgrade process and guarantee that every change gets tracked. Refer to [[External projects|External-projects]] to learn how to set up and external mod project folder. Using Git or other forms of version control will let you see what changed in the Configs folder with each Phantom Brigade update, allow you to recover your changes even if you never exported your mod, allow you to manually merge the changes from your mod without using the export/import workflow etc.
 
 ![t12_05_git.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t12_05_git.png)

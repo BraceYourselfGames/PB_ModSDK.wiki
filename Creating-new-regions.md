@@ -54,6 +54,22 @@ Choose a filename matching the folder name:
 
 ![t11_05_gaea2.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_05_gaea2.png)
 
+With the project created and open, go to the project build settings (`Project > Build Settings`) and change `Build destination` to `<FileLocation>\Build\`. Make sure `File overwrite mode` is set to `Overwrite`:
+
+![t11_05_gaea4.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_05_gaea4.png)
+
+Next, go to the `Terrain` tab of project settings, set `Width` to `16834` and set `Height` to `2048`:
+
+![t11_05_gaea3.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_05_gaea3.png)
+
+Finally, check the terrain resolution on top of the main window. If you're using the free version, set it to 1024x1024, otherwise set it to 2048x2048.
+
+![t11_05_gaea5.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_05_gaea5.png)
+
+# Setting up the nodes
+
+...
+
 # Configuring the landscape
 
 ![t11_03_landscape_scene.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_03_landscape_scene.png)

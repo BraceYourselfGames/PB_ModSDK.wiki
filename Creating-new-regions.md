@@ -46,7 +46,7 @@ The assets for the terrains can be created in any 3D software such as Blender, b
 
 This tutorial will cover the specifics of using Gaea 2 to generate terrains for Phantom Brigade. We recommend getting familiar with the fundamentals of Gaea 2 (like camera navigation, general UI, basics of node use) before continuing this tutorial. Check out the [Learning](https://quadspinner.com/Learning) portal on their official website, look up quick start tutorials on YouTube (such as [this one](https://www.youtube.com/watch?v=vBJwHzb9L6I)). You can also check official templates installed with Gaea 2 for inspiration.
 
-## Setting the project
+## Project settings
 
 Let's go over setting up a Gaea 2 project file. There's a number of details that we need to get right to get the exports in the right place and to get the results matching built-in terrains. Start by selecting `File > New` option and choose a folder for your project. Make sure to set up the project within the SDK folder, under `Assets/Users/`. For example, create `Assets/Users/mod_landscape_02`, like so:
 
@@ -126,8 +126,11 @@ With base color, water color and shadows in place, you have a very respectable l
 
 ![t11_06_nodes11.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_06_nodes11.png)
 
-*** 
+## Node graph: export
+
 ...
+
+***
 
 # Configuring the landscape
 

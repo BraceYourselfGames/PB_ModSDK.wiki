@@ -281,6 +281,8 @@ We assume you've already completed the [[Creating asset mods|Creating-asset-mods
 
 # Testing in the game
 
+> Important note: Phantom Brigade 2.0 might not successfully load Asset Bundles with landscapes. Please update to 2.1 or use the playtest build to complete this step.
+
 And with that, you're completely done! You can export the mod and give it a go in the game. The game will scan all loaded Asset Bundles on startup and will automatically register any Prefabs with the `OverworldLandscapeRoot` component into the landscape system (under the key you fill into the `Key` field on each prefab). The landscape and province configs are sideloaded using the standard Config Overrides system - the SDK should just detect new and modified files and include those configs into the exported mod. Likewise, all of the text you enter in the province DB should end up in LocalizationEdits export folder.
 
 Integrating a province into region one (`g1`) makes the province easy to test, since you can immediately see it on the world map and quickly reach it from Quick Start. You can use the `ow.combat-skip-with-prog-increase` console command to quickly skip combat. You can also use `ow.load-landscape` console command to force load any landscape (not a province, just the landscape). 

@@ -290,4 +290,11 @@ Integrating a province into region one (`g1`) makes the province easy to test, s
 
 ![t11_00_header.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_00_header.png)
 
+> Advanced tricks:
+> - You can change the world map texture when previewing map positions in the Province database. Open the View options and change the `Map background` option to do this.
+> - This can be useful if you're building a new campaign with different world map textures under `Textures/UI/OverworldMapBackgrounds`
+> - You can set `Hidden until spawned` on in a province config to make a province hidden from the player until the campaign generates a link to it
+> - You can add a `Map province filter` component to UI section of CampaignSteps to restrict visibility of provinces based on their tag. Combined with `Map background` in the same block, you can make campaigns that show totally separate provinces and totally separate world maps as they progress!
+> - The province prefabs can embed more than just a root level GameObject. You can drag arbitrary decorations into them to add cities, factories etc. to your landscapes!
+
 We can't wait to see what worlds you create!

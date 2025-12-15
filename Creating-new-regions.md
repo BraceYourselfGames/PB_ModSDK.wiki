@@ -36,19 +36,29 @@ Finally, let's take a look at the textures. The main textures used by majority o
 
 Now that we know what assets we need (meshes and textures), we can look into ways to make them using external software like Gaea 2. Once we're done with the assets, we'll return to the SDK to continue setting up the landscape.
 
-## Creating the assets in Gaea 2
+# Creating assets in Gaea 2
 
-...
+![t11_05_gaea0.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_05_gaea0.png)
 
-## Setting up assets in the SDK
+The assets for the terrains can be created in any 3D software such as Blender, but we recommend using Gaea 2: it is the software that was used for built-in terrains in Phantom Brigade and it produces highly realistic results with minimal setup. The free version is limited to 1024x1024px exports, but it should be sufficient modding purposes. You can [download Gaea 2 here](https://quadspinner.com/Download).
 
-... 
+This tutorial will cover the specifics of using Gaea 2 to generate terrains for Phantom Brigade. We recommend getting familiar with the fundamentals of Gaea 2 (like camera navigation, general UI, basics of node use) before continuing this tutorial. Check out the [Learning](https://quadspinner.com/Learning) portal on their official website, look up quick start tutorials on YouTube (such as [this one](https://www.youtube.com/watch?v=vBJwHzb9L6I)). You can also check official templates installed with Gaea 2 for inspiration.
 
-## Configuring the landscape
+## Setting the project
+
+Let's go over setting up a Gaea 2 project file. There's a number of details that we need to get right to get the exports in the right place and to get the results matching built-in terrains. Start by selecting `File > New` option and choose a folder for your project. Make sure to set up the project within the SDK folder, under `Assets/Users/`. For example, create `Assets/Users/mod_landscape_02`, like so:
+
+![t11_05_gaea1.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_05_gaea1.png)
+
+Choose a filename matching the folder name:
+
+![t11_05_gaea2.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_05_gaea2.png)
+
+# Configuring the landscape
 
 ![t11_03_landscape_scene.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_03_landscape_scene.png)
 
-## Configuring the mod
+# Configuring the mod
 
 ...
 

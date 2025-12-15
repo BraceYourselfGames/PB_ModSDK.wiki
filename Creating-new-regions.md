@@ -229,33 +229,39 @@ Once all references are set up, it's time for the moment of truth. Enter a uniqu
 
 ***
 
-# Config setup
+# Configs
 
-With the assets finally working and with the SDK now aware of your new landscape model, you can move to creating the configs for your new province. First, make sure you have completed the following tutorials:
+With the assets finally working and with the SDK now aware of your new landscape model, you can move to creating the configs for your new province. It's time to create a new mod. If you aren't sure how to make a mod project or modify configs, check the following tutorials first:
 
 - [[Mod projects|Mod projects]]
 - [[Config modifications|Config-modifications]]
 
-Create a new mod. Click `Setup config editing` to copy the Configs folder from the SDK into your mod project and unlock access to database editors. Start by navigating to `DataModel/Collections/Overworld/ProvinceLandscapes`, enable `Filter` in the Inspector and enter a key for an existing landscape. We recommend `t4_plains` as a starting point. Once you see it in search results, click `Duplicate`:
+## Landscape config
+
+Click `Setup config editing` to copy the Configs folder from the SDK into your mod project and unlock access to database editors. Start by navigating to `DataModel/Collections/Overworld/ProvinceLandscapes`, enable `Filter` in the Inspector and enter a key for an existing landscape. We recommend `t4_plains` as a starting point. Once you see it in search results, click `Duplicate`:
 
 ![t11_09_lm3.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm3.png)
 
-...
+Enter a new name in the editable field on top of the `t4_plains_00` (the duplicate you created). The new name should match your asset, so it should read `mod_landscape_02` in our case. Click `Rename` to confirm.
 
 ![t11_09_lm4.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm4.png)
 
-...
+Filter for `mod_landscape_02` on top of the inspector, open the `mod_landscape_02` in the search results. Set `Asset key` on top of the config to `mod_landscape_02` (if it's not in the dropdown, paste it via right click menu and make sure you clicked `Inject to Landscape Manager` in the previous step.
 
 ![t11_09_lm5.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm5.png)
 
-...
+Click `Save data` on top of the database inspector, then click `Select` on top of your config. The button will switch to `Deselect` and you should see your landscape in the Scene view: but this time, with a lot of visual indicators overlaid on top. If you don't see any indicators, make sure that `Gizmos` button in the top right corner of Scene view is on:
 
 ![t11_09_lm6.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm6.png)
 
-...
+Next, click `Generate gen. points`. This will create general purpose spawn points that the game can use to spawn missions, patrols and events. Play with `Spawn normal intensity` setting to restrict spawns on slopes (we recommend value of `0.95` or `0.97`) and `Spawn height` settings to restrict how high and low points can appear. Watch for Scene view every time you click `Generate` to see how the settings get applied: 
 
 ![t11_09_lm7.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm7.png)
 
-...
+Finally, it's time to adjust the special spawn points. There are 4 main types, which should already be present on the config since you duplicated an existing landscape.
+- `border` are arrival points, should be placed near the edge of playable area
+- `border_exit` is the exit point, should be placed relatively close to center
+` `midpoint` is the boss spawn, should be placed relatively close to center
+- `poi` are spawns for question mark events, could be placed in scenic (but flat and accessible) locations out of the way of the payer
 
 ![t11_09_lm8.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm8.png)

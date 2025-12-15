@@ -164,6 +164,22 @@ Open the Build tab in the bottom right corner of the graph. You should see 4 nod
 
 ![t11_07_exp6.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_07_exp6.png)
 
+## Export from Gaea
+
+With the graph complete, you can start the export. Press the green `Build` button on top of the `Build` tab and confirm you'd like to start the export process. This will open a new command line window and might take a few minutes depending on your hardware. Sticking to 1024x1024px export resolution can massively speed up export, so it might be a good idea to try that resolution first.
+
+![t11_07_exp7.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_07_exp7.png)
+
+If everything works well, you should see the exported files under `Assets/User/[landscape name]/Build`. It's almost time to return to Unity!
+
+![t11_07_exp8.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_07_exp8.png)
+
+***
+
+# Optimizing the mesh in Blender
+
+...
+
 ***
 
 # Configuring the landscape

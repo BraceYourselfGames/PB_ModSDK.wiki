@@ -38,7 +38,7 @@ Make sure the import settings on all textures are configured as recommended in t
 Make sure all .fbx objects in the Project view have `Read/Write Enabled` flag checked in the import settings. This is very important for allowing these meshes to be accessed by the game.
 
 ## Mod config & initial testing
-Follow the steps from "Mod config" to "Testing prefab assets" in [[Asset modifications|Asset-modifications]]. Link the ItemVisual prefab in the Asset Bundle definition in the mod config.
+Follow the steps from "Mod config" to "Testing prefab assets" in [[Creating asset mods|Creating-asset-mods]]. Link the ItemVisual prefab in the Asset Bundle definition in the mod config.
 
 ## Using the visual
 ![t5_07_attachment.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t5_07_attachment.png)

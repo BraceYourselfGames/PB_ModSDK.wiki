@@ -258,10 +258,33 @@ Next, click `Generate gen. points`. This will create general purpose spawn point
 
 ![t11_09_lm7.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm7.png)
 
-Finally, it's time to adjust the special spawn points. There are 4 main types, which should already be present on the config since you duplicated an existing landscape.
+Finally, it's time to adjust the special spawn points. There are 4 main types, which should already be present on the config since you duplicated an existing landscape. Simply select them in the inspector or click the colored circles in Scene view. The points will conform to landscape as you move them around, so if any points date back from an original duplicated terrain, make sure to at least wiggle each one around a bit (to avoid any points underground).
+
 - `border` are arrival points, should be placed near the edge of playable area
 - `border_exit` is the exit point, should be placed relatively close to center
 ` `midpoint` is the boss spawn, should be placed relatively close to center
 - `poi` are spawns for question mark events, could be placed in scenic (but flat and accessible) locations out of the way of the payer
 
 ![t11_09_lm8.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm8.png)
+
+## Configuring province
+
+With all the points in place, you are pretty much done with the landscape config! The last remaining piece is creating a province config. The landscape config defines the physical content of a province (model, spawn points, etc.) while a province config defines higher level information: where the province is on the world map, what tags affecting its campaign placement does it have, what is its name and description, etc.
+
+Duplicate and existing province config from region 1, e.g. `province_g1_01`. Rename it to `province_g1_mod_02` or something else matching your previous configs. Verify the tags look correct, adjust the `Map Position` (the inspector will visualize the position you choose on the world map), enter the description and name. Make sure to click `Save data` and `Save text`
+
+![t11_09_lm9.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm9.png)
+
+## Configuring the mod
+
+We assume you've already completed the [[Creating asset mods|Creating-asset-mods]] tutorial. Simply edit the mod definition to use an Asset Bundle, name it with any name (like `my_mod_landscapes`), and reference the top level Prefab assets you made in the Files section of the bundle definition.
+
+# Testing in the game
+
+And with that, you're completely done! You can export the mod and give it a go in the game. The game will scan all loaded Asset Bundles on startup and will automatically register any Prefabs with the `OverworldLandscapeRoot` component into the landscape system (under the key you fill into the `Key` field on each prefab). The landscape and province configs are sideloaded using the standard Config Overrides system - the SDK should just detect new and modified files and include those configs into the exported mod. Likewise, all of the text you enter in the province DB should end up in LocalizationEdits export folder.
+
+Integrating a province into region one (`g1`) makes the province easy to test, since you can immediately see it on the world map and quickly reach it from Quick Start. You can use the `ow.combat-skip-with-prog-increase` console command to quickly skip combat. You can also use `ow.load-landscape` console command to force load any landscape (not a province, just the landscape). 
+
+![t11_00_header.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_00_header.png)
+
+We can't wait to see what worlds you create!

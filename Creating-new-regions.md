@@ -1,4 +1,8 @@
-This article will demonstrate how to create a mod expanding the world of Phantom Brigade. It'll cover the recommended workflow for creating the 3D landscape, configuring the landscape in the SDK, extending the province database to place your landscape in the world and setting up a mod utilizing the AssetBundle system to sideload your assets. Make sure to read the [[Creating asset mods|Creating-asset-mods]] article before proceeding.
+This article will demonstrate how to create a mod expanding the world of Phantom Brigade. It'll cover the recommended workflow for creating the 3D landscape, configuring the landscape in the SDK, extending the province database to place your landscape in the world and setting up a mod utilizing the AssetBundle system to sideload your assets. Make sure to read the following articles before proceeding:
+
+- [[Mod projects|Mod projects]]
+- [[Config modifications|Config-modifications]]
+- [[Creating asset mods|Creating-asset-mods]]
 
 You will need the following software installed to follow along:
 - [Gaea 2](https://quadspinner.com/Download)
@@ -231,10 +235,7 @@ Once all references are set up, it's time for the moment of truth. Enter a uniqu
 
 # Configs
 
-With the assets finally working and with the SDK now aware of your new landscape model, you can move to creating the configs for your new province. It's time to create a new mod. If you aren't sure how to make a mod project or modify configs, check the following tutorials first:
-
-- [[Mod projects|Mod projects]]
-- [[Config modifications|Config-modifications]]
+With the assets finally working and with the SDK now aware of your new landscape model, you can move to creating the configs for your new province. It's time to create a new mod. If you aren't sure how to make a mod project or modify configs, check the 3 tutorials linked on top of this article first.
 
 ## Landscape config
 

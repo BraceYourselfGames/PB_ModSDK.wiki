@@ -239,7 +239,23 @@ With the assets finally working and with the SDK now aware of your new landscape
 Create a new mod. Click `Setup config editing` to copy the Configs folder from the SDK into your mod project and unlock access to database editors. Start by navigating to `DataModel/Collections/Overworld/ProvinceLandscapes`, enable `Filter` in the Inspector and enter a key for an existing landscape. We recommend `t4_plains` as a starting point. Once you see it in search results, click `Duplicate`:
 
 ![t11_09_lm3.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm3.png)
-![t11_09_lm3.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm3.png)
-![t11_09_lm3.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm3.png)
-![t11_09_lm3.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm3.png)
+
 ...
+
+![t11_09_lm4.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm4.png)
+
+...
+
+![t11_09_lm5.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm5.png)
+
+...
+
+![t11_09_lm6.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm6.png)
+
+...
+
+![t11_09_lm7.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm7.png)
+
+...
+
+![t11_09_lm8.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_09_lm8.png)

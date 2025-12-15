@@ -128,7 +128,41 @@ With base color, water color and shadows in place, you have a very respectable l
 
 ## Node graph: export
 
-...
+We're in the final stretch now. All that's left is to export the landscape we have in Gaea 2 into usable files.
+
+Let's start with the main texture. We need to export an image with terrain color in the RGB channels and water mask in the A channel. To do that, simply connect your last `Combine` node to a new `RGBSplit` node (splitting your color from RGB into R+G+B). Next, add a `Splat` node to the chain and connect R+G+B outputs to it. The `Splat` node lets you construct 4-channel RGBA images, and all that's left is to fill the last channel: press `P`, select `Connect to Portal > In 4` (input alpha) and choose `RiverDepth` as the connected portal variable. Connect a new `Adjust` node to the output of `Splat` and name it `tex_color`. Press `F3` while selecting it to mark it for export: you should see a yellow save icon appear in the corner. If everything is set up right, your graph should look like this:
+
+![t11_07_exp1.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_07_exp1.png)
+
+Next, let's set up the mask for detail texturing. As mentioned higher up, we need to put flat areas into R, slopes into G and smooth areas like snow into B. Let's skip the third channel and keep things simple for now. Create a new `Slope` node (which outputs a mask for a given range of angles) and use ``Connect to Portal > In` with `Height` variable we created earlier. Configure the `Slope` node to something like 0-8 degree range, with falloff around 15 degrees, creating a map of relatively flat areas, like on the image below:
+
+![t11_07_exp2.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_07_exp2.png)
+
+Next, create an `RGBMerge` node to set up a three channel image. Plug the output of `Slope` into R. Create a new `Adjust` node, toggle `Invert` on it and connect the result to G. Finally, create a `Constant` node with a value of 0 - we don't have any snow or sand, so that mask can stay empty for now. Plug the result into a new `Adjust` node, name it `tex_splat` and press F3 to mark it for export:
+
+![t11_07_exp3.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_07_exp3.png)
+
+Finally, lets tackle exporting the mesh and a detail normal map. Gaea 2 provides nodes to generate both, but it's important to get their settings right so that the terrain looks right within Phantom Brigade. Start by creating a `Mesher` node, rename it to `mesh` and press F3 to mark it for export. Configure the following values in it:
+- Format: `OBJ`
+- Scale: `Normalized`
+- Topology: `Tris`
+- Vertices per side: `256`
+- Artifact reduction: `None`
+- Create normals: `On`
+- Create UVs: `On`
+- UV origin: `Bottom Left`
+- Create walls: `Off`
+- Center pivot: `On`
+
+![t11_07_exp4.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_07_exp4.png)
+
+Next, create a `TextureBaker` node and connect it to the `Out` port of the `mesh` node. Set `Generate normals` to `On`. Rename the node `tex_detail` and press `F3` to mark it for export.
+
+![t11_07_exp5.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_07_exp5.png)
+
+Open the Build tab in the bottom right corner of the graph. You should see 4 nodes marked for export alongside their names and formats. Make sure every export is set to `PNG16` format. If you did everything correctly, you should see something like this and you are ready to export your terrain!
+
+![t11_07_exp6.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t11_07_exp6.png)
 
 ***
 

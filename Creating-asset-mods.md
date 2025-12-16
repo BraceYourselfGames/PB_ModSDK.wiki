@@ -41,6 +41,15 @@ To be certain everything is in place, verify the contents of that folder. If the
 
 ![t9_03_assetbundle_export_in.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/t9_03_assetbundle_export_in.png)
 
+## Troubleshooting export
+
+If the exports fails and you see an error in the Console similar to `Type '[Assembly-CSharp]Area.AreaManager' has an extra field ... in the player and thus can’t be serialized ...`, try the following:
+
+- Save the scene (`Ctrl+S`)
+- Save the project (`File > Save Project`)
+- Recompile the project by selecting any .cs file in Project tab (like `Content/Code/Data/DataAttributes.cs`), right clicking it and and selecting `Reimport` in the context menu
+- Reexporting the mod again
+
 ## Testing prefab assets
 
 If the files are in place, it's time to test the prefab asset in the game. First, make sure you're in developer mode. Check the [[Testing mods|Testing-mods]] article if you aren't sure how to enable it. Next, confirm there are no errors displayed by the mod system on startup. Then, you can proceed to the next step: validating whether your asset is loading correctly.
@@ -82,5 +91,5 @@ The game scans every loaded asset bundle to find if any assets within match a fe
 
 ## Further reading
 
-- [[Creating landscape assets|Creating-landscape-assets]]
+- [[Creating new regions|Creating-new-regions]]
 - [[Creating item assets|Creating-item-assets]]

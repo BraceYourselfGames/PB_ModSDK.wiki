@@ -38,8 +38,16 @@ Create a subfolder with the desired mod ID within the root folder. The repositor
 # Creating a solution
 
 Start Rider and select `File > New Solution`. Select the following settings:
-- Type: Class Library
+- Project type: `Class Library`
+- Solution name & Project name: Same as the mod subfolder
+- Solution directory: Mod subfolder (e.g. `D:/Work/UnityProjects/PB_LibraryTutorial/PB_Library` in our case)
+- Put solution and project in the same directory: On
+- Create Git repository: Off
+- Target framework: `v4.7.2`
+- Language: `C#`
+- Type: `Class Library`
 
+<img width="900" height="421" alt="image" src="https://github.com/user-attachments/assets/48192acb-f954-4796-a5a9-ddabf332b3f3" />
 
 
 # Creating a patch

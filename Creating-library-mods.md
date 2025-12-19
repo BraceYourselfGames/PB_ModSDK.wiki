@@ -93,7 +93,7 @@ You will see a lot of errors, which is normal at this stage:
 
 This class is important for the modding system, and it can additionally serve as a quick test bed for confirming we have set up the project correctly. For as long as this example displays errors, the project is not fully set up. What's missing is various dependencies: external .dll files needed to make sense of your code. Let's add them. Open `Dependencies > Assemblies` in your Solution tab, right click the header, select `Reference`, then `Add From...` and pick the .dll files from the install folder of Phantom Brigade:
 
-<img width="1579" height="823" alt="image" src="https://github.com/user-attachments/assets/49379eeb-ddd6-42f2-be49-b70bf566743d" />
+<img width="900" src="https://github.com/user-attachments/assets/49379eeb-ddd6-42f2-be49-b70bf566743d" />
 
 The full set you need:
 

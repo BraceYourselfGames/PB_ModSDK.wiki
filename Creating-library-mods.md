@@ -47,8 +47,11 @@ Start Rider and select `File > New Solution`. Select the following settings:
 - Language: `C#`
 - Type: `Class Library`
 
-<img width="900" height="421" alt="image" src="https://github.com/user-attachments/assets/48192acb-f954-4796-a5a9-ddabf332b3f3" />
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/48192acb-f954-4796-a5a9-ddabf332b3f3" />
 
+Confirm the project. You should end up with file hierarchy like this (solution folder within the mod folder within the root folder):
+
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/ab5e6fbf-6903-4509-a572-ca7883df8af7" /> 
 
 # Creating a patch
 

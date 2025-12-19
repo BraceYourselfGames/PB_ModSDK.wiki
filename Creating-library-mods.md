@@ -1,8 +1,6 @@
 > This article is a work in progress! Please check back later!
 
-Custom libraries is an extremely powerful tool that can facilitate nearly any modification to Phantom Brigade. The game is powered by Unity/C# and reads IL (interpreted language) at runtime. The IL code is modifiable at runtime, which means that it's possible to patch game logic and execute new code from mods. This tutorial will cover the full process of creating a library mod, from setting up the project to building and exporting your mod. 
-
-The tutorial will additionally cover setting up a Git repository for your code. Any code project can benefit from version control, but a public repository also a mandatory requirement for any downloadable code mod under the [Modding Guidelines](https://wiki.braceyourselfgames.com/en/PhantomBrigade/Modding/ModGuidelines).
+Custom libraries are an very powerful tool that can facilitate nearly any modification to Phantom Brigade. The game is powered by Unity/C# and reads IL (interpreted language) at runtime. The IL code is modifiable at runtime, which means that it's possible to patch game logic and execute new code from mods. This tutorial will cover the full process of creating a library mod, from setting up the project to building and exporting your mod. 
 
 # Dependencies
 
@@ -13,9 +11,17 @@ We strongly recommend reading through the following articles before you begin:
 
 You'll need an IDE software capable of creating and compiling solutions that are `.NET 4.7.2 Class Libraries`. We strongly recommend using [JetBrains Rider](https://www.jetbrains.com/rider/) (even if you're familiar with other IDEs). It's free for non-commercial use and features a built-in decompiler letting you explore C#/IL code in the Unity and Phantom Brigade assemblies, which is essential when developing mods.
 
-# Project setup
+# Repository setup
 
-...
+First, we'll need to create a new Git repository on GitHub. It will help you keep track of the changes and give you a backup if things go south. The repository can start private but will have to be made public once you publish your mod to comply with the [Modding Guidelines](https://wiki.braceyourselfgames.com/en/PhantomBrigade/Modding/ModGuidelines).
+
+Start by following a the [Quickstart for repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories) tutorial from GitHub. We recommend the following settings:
+
+<img width="800" height="573" alt="image" src="https://github.com/user-attachments/assets/ee849294-e6a5-4d4b-9ea7-b7931d3902ca" />
+
+You should end up with a ready to use project that looks like this, with some files already in place (like `README.md` and `.gitignore`):
+
+<img width="800" height="258" alt="image" src="https://github.com/user-attachments/assets/40fd8dd6-91a9-4150-b426-c9abc4136f70" />
 
 # Creating a patch
 

@@ -53,6 +53,56 @@ Confirm the project. You should end up with file hierarchy like this (solution f
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/ab5e6fbf-6903-4509-a572-ca7883df8af7" /> 
 
+# Solution setup
+
+At the start, your solution will look like this in Rider:
+
+<img width="600" height="296" alt="image" src="https://github.com/user-attachments/assets/25ec7de9-3bbc-4183-8104-622d8b62e1e1" />
+
+Rename (right click in Solution tab, `Edit > Rename`) the `Class1` .cs file you start with into `ModLinkCustom` and paste the following code into it:
+
+```
+using UnityEngine;
+using HarmonyLib;
+using PhantomBrigade.Mods;
+
+namespace ModExtensions
+{
+    public class ModLinkCustom : ModLink
+    {
+        public static ModLinkCustom ins;
+        
+        public override void OnLoadStart()
+        {
+            ins = this;
+            Debug.Log ($"OnLoadStart");
+        }
+
+        public override void OnLoad (Harmony harmonyInstance)
+        {
+            base.OnLoad (harmonyInstance);
+            Debug.Log ($"OnLoad | Mod: {modID} | Index: {modIndexPreload} | Path: {modPath}");
+        }
+    }
+}
+```
+
+You will see a lot of errors, which is normal at this stage:
+
+<img width="750" src="https://github.com/user-attachments/assets/eb126389-1e1d-4de3-9b15-28931e560559" />
+
+This class is important for the modding system, and it can additionally serve as a quick test bed for confirming we have set up the project correctly. For as long as this example displays errors, the project is not fully set up. What's missing is various dependencies: external .dll files needed to make sense of your code. Let's add them. Open `Dependencies > Assemblies` in your Solution tab, right click the header, select `Reference`, then `Add From...` and pick the .dll files from the install folder of Phantom Brigade:
+
+<img width="1579" height="823" alt="image" src="https://github.com/user-attachments/assets/49379eeb-ddd6-42f2-be49-b70bf566743d" />
+
+The full set you need:
+
+- ...
+
+If you added everything, you should have a list like this under your Solution tab:
+
+<img width="500" height="350" alt="image" src="https://github.com/user-attachments/assets/a5a89a24-fa16-4817-8a70-924206e060fd" />
+
 # Creating a patch
 
 ...

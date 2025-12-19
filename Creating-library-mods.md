@@ -17,11 +17,30 @@ First, we'll need to create a new Git repository on GitHub. It will help you kee
 
 Start by following a the [Quickstart for repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories) tutorial from GitHub. We recommend the following settings:
 
-<img width="800" height="573" alt="image" src="https://github.com/user-attachments/assets/ee849294-e6a5-4d4b-9ea7-b7931d3902ca" />
+<img src="https://github.com/user-attachments/assets/ee849294-e6a5-4d4b-9ea7-b7931d3902ca" />
 
 You should end up with a ready to use project that looks like this, with some files already in place (like `README.md` and `.gitignore`):
 
-<img width="800" height="258" alt="image" src="https://github.com/user-attachments/assets/40fd8dd6-91a9-4150-b426-c9abc4136f70" />
+<img src="https://github.com/user-attachments/assets/40fd8dd6-91a9-4150-b426-c9abc4136f70" />
+
+# Local repository
+
+Next, we'll need to clone the project to your machine using Git. Choose an easily accessible folder close to disk root. For this tutorial, I'm going to use `D:/Work/UnityProjects/PB_LibraryTutorial`.
+
+If you're not familiar with Git and are unsure how to download a project from GitHub, try installing the [GitHub Desktop](https://desktop.github.com/) client and [following this tutorial](https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-a-repository-from-github-to-github-desktop). You should end up with folder contents that match what you saw in the browser:
+
+<img src="https://github.com/user-attachments/assets/aade6b83-069b-41bd-9a8c-f86cfada1bbf" />
+
+Create a subfolder with the desired mod ID within the root folder. The repository is intended to be used with the [[External projects|External-projects]] feature of the SDK. Mod config and other files will be located under a subfolder to allow using the root as a target for `Custom project folders` in the mod project manager config. For this tutorial, I'll use `PB_Library` as the mod ID and solution name. This setup will also allow you to reuse the same repository for several mods:
+
+<img src="https://github.com/user-attachments/assets/1ef9c312-870a-4d5e-b4e1-b332ea6126df" />
+
+# Creating a solution
+
+Start Rider and select `File > New Solution`. Select the following settings:
+- Type: Class Library
+
+
 
 # Creating a patch
 

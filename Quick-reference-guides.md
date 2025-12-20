@@ -1,0 +1,1 @@
+Phantom Brigade is a sprawling project with a myriad of different systems and databases. It can be hard to know where to start. In this article, we'll try to provide a brief overview of the steps needed to create some commonly requested mods. This is not as comprehensive as a fully fledged tutorial, but we hope it could serve as a useful starting point.

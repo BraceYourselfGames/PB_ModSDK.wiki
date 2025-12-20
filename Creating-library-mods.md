@@ -1,5 +1,3 @@
-> This article is a work in progress! Please check back later!
-
 Custom libraries are an very powerful tool that can facilitate nearly any modification to Phantom Brigade. The game is powered by Unity/C# and reads IL (interpreted language) at runtime. The IL code is modifiable at runtime, which means that it's possible to patch game logic and execute new code from mods. This tutorial will cover the full process of creating a library mod, from setting up the project to building and exporting your mod. 
 
 # Dependencies
@@ -235,9 +233,15 @@ Time to click `Export to user`. If the library path is correct, you will see thi
 
 After booting up the game, it looks like the patch is working!
 
+<img width="325" height="287" alt="image" src="https://github.com/user-attachments/assets/be53c772-6dbc-437d-ac69-ca293c81c082" />
+
 If you hit an error, there are a few things you can use to troubleshoot the issue:
 
 - Watch out for warnings displayed by the mod system on game startup
 - Check the Mods screen in the game to see if your mod has an exclamation mark above. If it does, it has errors and has been skipped. Hover over the warning icon to see the error details in the tooltip and use RMB/LMB to scroll through error messages if there are multiple errors.
 - Check the in-game console for warnings and errors. It can be opened in developer mode using Shift+Ctrl+F11.
 - Finally, check the [game log files](https://docs.unity3d.com/6000.3/Documentation/Manual/log-files.html) in case the issue can not be seen anywhere else. If you still have nothing to go on, try adding logging to your `ModLink` class and your patches to try and narrow down the part that doesn't work
+
+# Additional notes
+
+You can find the source files for this tutorial in this repository: [PB_LibraryTutorial](https://github.com/artyom-zuev/PB_LibraryTutorial). Feel free to modify that example as you see fit (just don't forget to alter the mod ID and folder name to ensure your mod can be loaded!).

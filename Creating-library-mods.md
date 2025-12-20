@@ -91,17 +91,23 @@ You will see a lot of errors, which is normal at this stage:
 
 <img width="750" src="https://github.com/user-attachments/assets/eb126389-1e1d-4de3-9b15-28931e560559" />
 
-This class is important for the modding system, and it can additionally serve as a quick test bed for confirming we have set up the project correctly. For as long as this example displays errors, the project is not fully set up. What's missing is various dependencies: external .dll files needed to make sense of your code. Let's add them. Open `Dependencies > Assemblies` in your Solution tab, right click the header, select `Reference`, then `Add From...` and pick the .dll files from the install folder of Phantom Brigade:
+This class is important for the modding system, and it can additionally serve as a quick test bed for confirming we have set up the project correctly. For as long as this example displays errors, the project is not fully set up. What's missing is various dependencies: external .dll files needed to make sense of your code. Let's add them. 
+
+Open `Dependencies > Assemblies` in your Solution tab, right click the header, select `Reference`, then `Add From...` and navigate to the installation folder for Phantom Brigade. Assuming it is installed through Steam, the path would be something like `D:/Steam/steamapps/common/Phantom Brigade`. In there, navigate to `phantombrigade_Data/Managed/` subfolder. Pick the following .dll files from that folder:
+
+- `0Harmony.dll` (code injection library)
+- `Assembly-CSharp.dll` (main game assembly)
+- `Assembly-Csharp-firstpass.dll` (plugins)
+- `Entitas.dll` (entity component system)
+- `UnityEngine.dll` (main engine assembly)
+- `UnityEngine.CoreModule.dll` (supplemental engine assembly with debug classes)
+- `UnityUtilities.dll` (secondary assets & utilities)
 
 <img width="900" src="https://github.com/user-attachments/assets/49379eeb-ddd6-42f2-be49-b70bf566743d" />
 
-The full set you need:
+If you added everything correctly, you should see a list like this under your Solution tab, and the ModLinkCustom class should now compile without any errors:
 
-- ...
-
-If you added everything, you should have a list like this under your Solution tab:
-
-<img width="500" height="350" alt="image" src="https://github.com/user-attachments/assets/a5a89a24-fa16-4817-8a70-924206e060fd" />
+<img width="800" height="478" alt="image" src="https://github.com/user-attachments/assets/a4a4fa1e-0e28-4945-8d88-bc7b308387b4" />
 
 # Creating a patch
 

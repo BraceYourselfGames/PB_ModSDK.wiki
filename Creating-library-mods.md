@@ -7,7 +7,6 @@ Custom libraries are an very powerful tool that can facilitate nearly any modifi
 We strongly recommend reading through the following articles before you begin:
 - [[Mod projects|Mod-projects]]
 - [Basics](https://harmony.pardeike.net/articles/basics.html) and [Patching](https://harmony.pardeike.net/articles/patching.html) articles from the Harmony documentation
-- If you're new to C# or haven't interacted with the Reflection feature before, check out [Introduction to Reflection](https://dotnetcademy.net/Learn/4/Pages/1)
 
 You'll need an IDE software capable of creating and compiling solutions that are `.NET 4.7.2 Class Libraries`. We strongly recommend using [JetBrains Rider](https://www.jetbrains.com/rider/) (even if you're familiar with other IDEs). It's free for non-commercial use and features a built-in decompiler letting you explore C#/IL code in the Unity and Phantom Brigade assemblies, which is essential when developing mods.
 
@@ -180,11 +179,11 @@ This is perfect material for your first patch, with the method and the field tha
     }
 ```
 
-> Do not forget to commit all your changes to Git at every step!
+> If you are set on modifying a private method and/or private property, this will involve Reflection. If you're new to C# or haven't interacted with the Reflection feature before, check out [Introduction to Reflection](https://dotnetcademy.net/Learn/4/Pages/1).
 
 # Building
 
-With all of the above done, we can move to building the library and testing the project. If everything is set up right, this step should be very simple. Click the `v` next to the Build button (hammer icon) and select `Release` configuration. Then click the Build button.
+With all of the above done, we can move to building the library and testing the project. But first, do not forget to commit all your changes to Git! If everything was set up correctly, this step should be very simple. Click the `v` next to the Build button (hammer icon) and select `Release` configuration. Then click the Build button.
 
 <img width="267" height="255" alt="image" src="https://github.com/user-attachments/assets/4783653e-db39-4f01-895c-7701b809cd61" />
 
@@ -192,11 +191,9 @@ If the build succeeds, you should see something like this in the Build Output wi
 
 <img width="800" height="288" alt="image" src="https://github.com/user-attachments/assets/ca069b4b-6b50-4298-8662-bdaa09cabd88" />
 
-...
-
 # Setting up mod project
 
-...
+
 
 ***
 

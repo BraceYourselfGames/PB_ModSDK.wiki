@@ -109,11 +109,88 @@ If you added everything correctly, you should see a list like this under your So
 
 <img width="800" height="478" alt="image" src="https://github.com/user-attachments/assets/a4a4fa1e-0e28-4945-8d88-bc7b308387b4" />
 
-# Creating a patch
+Now that the project has no compilation errors and all dependencies are in place, make sure to commit your changes to the repository. If you are a beginner with Git and aren't sure how to upload your changes, [follow this tutorial from GitHub](https://docs.github.com/en/desktop/making-changes-in-a-branch/committing-and-reviewing-changes-to-your-project-in-github-desktop) (assuming you're using GitHub Desktop as your Git client).
 
-...
+> Side note: Having solution files not pushed to the Git repository can be the reason why Rider highlights your Solution tab in red, even if you do not have any remaining compilation errors. The red highlights should disappear as soon as you upload your solution files alongside ModLinkCustom.cs. 
+
+# Simple patch
+
+Next, let's create a simple patch class to try out code injection with Harmony. Start by right clicking the solution and select `Add > Class/Interface`:
+
+<img width="800" height="255" alt="image" src="https://github.com/user-attachments/assets/03cd8e01-9378-453d-ac6b-d7145a6a581e" />
+
+Let's choose a name pattern that'll let us keep creating classes of the same type, for example `PatchesTests`. Future classes can follow the same pattern and get names like `PatchesOverworldUI`, `PatchesDamageLogic`, `PatchesPilotEconomy` etc.
+
+<img width="350" height="214" alt="image" src="https://github.com/user-attachments/assets/78347535-c0be-4607-8e8e-1ebd2cbd6836" />
+
+If Rider offers to add a file to Git for you, we recommend to decline and tick the "Do not ask again" checkbox. You are likely to be using a standalone Git client so Rider probably shouldn't make Git changes on your behalf. Once inside the new class, try filling in the following snippet. 
+
+Deciding what to patch, whether to use a [Prefix patch](https://harmony.pardeike.net/articles/patching-prefix.html) or [Postfix patch](https://harmony.pardeike.net/articles/patching-postfix.html) and deciding on a specific implementation of each patch is very context specific. There is no tutorial that can cover all possible cases, but what we can do is provide a few working examples and set you up with tools making it easier to find answers for a particular case. Let's start with a simple idea: tapping into a method refreshing the "active mods" label in the top right corner of the main menu, and appending some text at the end:
+
+<img src="https://github.com/user-attachments/assets/0ac95a53-3f94-41a1-8a1d-945be82c8317" />
+
+We'll cover where to look in a bit more detail further down, but for now, let's assume we already know that the class responsible for this label is called `CIViewPauseFooter`. This is where decompilation capabilities built into Rider (or standalone decompilation tools like ILSpy, if you're using another IDE) come in handy. We can browse through the code, find the method that interests us and learn how to approach patching it. Let's start with a simple patch class pointing to `CIViewPauseFooter` and fill in the rest a bit later:
+
+```
+using HarmonyLib;
+
+namespace PB_Library
+{
+    [HarmonyPatch] // Tells Harmony this class contains patches
+    public class PatchesTest
+    {
+        // HarmonyPatch (Type, string) shows what class and what method within that class to modify
+        [HarmonyPatch (typeof (CIViewPauseFooter), "PatchedMethod")]
+        public static void PatchContent ()
+        {
+        }
+    }
+}
+```
+
+With that in place, let's select `CIViewPauseFooter` you typed into the `HarmonyPatch` attribute and press F12 (navigate to definition). You should see the decompiler progress bar pop up and should see the class code open shortly after: 
+
+<img width="580" height="125" alt="image" src="https://github.com/user-attachments/assets/e162a8eb-2ed8-424f-814d-77ba22b15bef" />
+
+The code responsible for displaying the list of mods probably has the word "mods" somewhere in it. Searching for it reveals the method responsible (`RefreshModDisplay`) and the UI object we need to access to modify the text (`text` `labelMods`).
+
+<img width="913" height="805" alt="image" src="https://github.com/user-attachments/assets/a6fbc045-5a0e-4ae8-960a-25f9588636b4" />
+
+This is perfect material for your first patch, with the method and the field that we need to access both `public`. Private methods and fields are possible to access, but this involves additional steps best left for later patches, once you're confident with the fundamentals. Knowing the targets, we can finish our patch class:
+
+```
+    [HarmonyPatch]
+    public class PatchesTest
+    {
+        // HarmonyPatch (Type, string) shows what class and what method within that class to modify
+        // HarmonyPostfix indicates that code must be added after existing code
+        [HarmonyPatch (typeof (CIViewPauseFooter), "RefreshModDisplay")]
+        [HarmonyPostfix]
+        public static void RefreshModDisplay_Postfix (CIViewPauseFooter __instance)
+        {
+            // __instance is a magic argument initialized by Harmony
+            // If this is a local method, it'll reference the instance running the patched method
+            if (__instance == null || __instance.labelMods == null)
+                return;
+            
+            // Grab label from CIViewPauseFooter instance and modify it
+            var label = __instance.labelMods;
+            label.text += "\n\nMy patch is working!";
+        }
+    }
+```
+
+> Do not forget to commit all your changes to Git at every step!
 
 # Building
+
+With all of the above done, we can move to building the library and testing the project. If everything is set up right, this step should be very simple. Click the `v` next to the Build button (hammer icon) and select `Release` configuration. Then click the Build button.
+
+<img width="267" height="255" alt="image" src="https://github.com/user-attachments/assets/4783653e-db39-4f01-895c-7701b809cd61" />
+
+If the build succeeds, you should see something like this in the Build Output window, including the path to the generated .dll:
+
+<img width="800" height="288" alt="image" src="https://github.com/user-attachments/assets/ca069b4b-6b50-4298-8662-bdaa09cabd88" />
 
 ...
 

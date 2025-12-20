@@ -1,6 +1,6 @@
 > This article is a work in progress. Please check back later!
 
-Phantom Brigade is a sprawling project with a myriad of different systems and databases. It can be hard to know where to start. In this article, we'll try to provide a brief overview of the steps needed to create some commonly requested mods. This is not as comprehensive as a fully fledged tutorial, but we hope it could serve as a useful starting point.
+Phantom Brigade is a sprawling project with a myriad of different systems and databases. It can be hard to know where to start. In this article, we'll try to provide a brief overview of each database and the steps needed to create some commonly requested mods. These are not as comprehensive as fully fledged tutorials, but we hope they could serve as a useful starting point.
 
 # Database reference
 
@@ -12,6 +12,68 @@ The databases marked with the *️⃣ icon are very frequently used, tie into im
 
 ## Collections / Overworld
 
+<img width="421" height="313" alt="image" src="https://github.com/user-attachments/assets/07671d88-b5e5-491a-863a-83f1e3404f49" />
+
+**CampaignSteps**<br>
+Key 2.0 DB. The highest level of data for the overworld campaign, defines the overarching step your campaign is at. Key elements:
+- What happens on entry to a province with this step (typically, a quest starts)
+- What happens on liberation of a province when in this step (typically, next province selection quest begins, a victory event etc.)
+- What the the possible branches continuing from this step (e.g. does the campaign let you to go to the capital or does it loop back to another run of a different step)
+- For each branch, what are the possible province links (for example, if you're in a branch not qualified to approach the capital, what are the two provinces you can access, how are these provinces randomly decided, what are the modifiers and level of these provinces etc)
+
+**Quests**<br>
+Key 2.0 DB. Second highest level of data for the overworld campaign. Defines the objectives, reactions to events and stages you go through while within a particular province. Key elements:
+- Quest steps: akin to stages of a combat scenario or pages of a dialog tree. Each step has their own objectives, text, reactions to events, effects on start and end, a link to next step etc.
+- Shared effects: sets of functions that can be invoked by a key to reduce data duplication, typically called from multiple places within the steps. Can include reused elements like spawning question mark events, refreshing missions on the map, spawning patrols etc.
+
+**Interactions**<br>
+Key 2.0 DB. Supercedes the old Events DB from 1.0. Defines the interaction events (dialogs) you encounter in the overworld.
+- The interactions include the contextual events (such as dialogs upon approaching the frontline bases and enemy missions), fullscreen events (such as multi-choice screens between liberation phases) and immersive events (such as narrative beats with video backgrounds you see when traveling to a new province). 
+- One of the most powerful tools for integrating new content in mods: for instance, creating a high-priority interaction event that requires a frontline base and absence of a certain memory key, then sets that memory key when opened is a really simple way to quickly give the players new items introduced in a mod.
+
+**PointsOfInterest**<br>
+Key 2.0 DB. Supercedes the old EntityBlueprints DB from 1.0. Defines the points you see on the overworld map, including the mobile base, enemy missions, frontlines and question mark events.
+
+**Rewards**<br>
+Key 2.0 DB. Defines the rewards (or more precisely, rules for generating randomized rewards) that can be referenced from points of interest and interactions.
+
+**Modifiers**<br>
+Key 2.0 DB. Defines the province modifiers that are referenced by province links within campaign branches within campaign steps. Province modifiers are a very powerful way to modify how a province plays out, so make sure to thoroughly check built-in modifiers to learn the possibilities. They can range from simple multipliers to something like drastically altering liberation quests or injecting large modifications into every fight, up to deploying enemy ace pilots.
+
+**BaseEffects**<br>
+...
+
+**BaseEffectSequences**<br>
+...
+
+**BaseParts**<br>
+...
+
+**BaseStatGroups**<br>
+...
+
+**BaseStats**<br>
+...
+
+**EntityActions**<br>
+...
+
+**FactionBranches**<br>
+...
+
+**Memories**<br>
+...
+
+**NameGroups**<br>
+...
+
+**ProvinceLandscapes**<br>
+...
+
+**Provinces**<br>
+...
+
+**Starts**<br>
 ...
 
 ## Collections / Economy

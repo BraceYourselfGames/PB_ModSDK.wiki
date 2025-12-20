@@ -245,3 +245,5 @@ If you hit an error, there are a few things you can use to troubleshoot the issu
 # Additional notes
 
 You can find the source files for this tutorial in this repository: [PB_LibraryTutorial](https://github.com/artyom-zuev/PB_LibraryTutorial). Feel free to modify that example as you see fit (just don't forget to alter the mod ID and folder name to ensure your mod can be loaded!).
+
+If you're interested in a more advanced example with more types of patches (e.g. overriding entire methods or accessing private methods and properties), check out the [PB_ModExtensions](https://github.com/artyom-zuev/PB_ModExtensions/) repository.

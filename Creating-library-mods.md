@@ -193,46 +193,51 @@ If the build succeeds, you should see something like this in the Build Output wi
 
 # Setting up mod project
 
+> This tutorial assumes you are using the Mod SDK and takes an opportunity to show how to use the external projects and file links in the Mod SDK to help manage code mods. If you are putting together your mod without the SDK and already have a mod folder with `metadata.yaml`, you can skip this chapter, create `Libraries` folder and paste the .dll you built into that folder.
 
+It's time to make the mod using the SDK. First, create a new mod with the ID we selected earlier (subfolder name). In our case, that's `PB_Library`. Fill in some metadata if needed, but we'll circle back to the config later. Save it and open the default mod project folder by clicking the folder icon above the metadata editor:
 
-***
+<img width="742" height="595" alt="image" src="https://github.com/user-attachments/assets/1ef1a350-f1af-4599-9677-79bd5e91bc87" />
 
-> The article is a work in progress
-> Old text below
+Once in the folder, select `metadata.yaml` and `project.yaml` and copy them. Alternatively, you can skip the whole step with creating a new mod in the SDK and copy `project.yaml` and `metadata.yaml` from another mod: just make sure to edit `project.yaml` to set all flags to `false` and make sure to edit `metadata.yaml` to set `id` to your mod ID (`PB_Library`).
 
-![mod_content_libraries_01.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mod_content_libraries_01.png)
+<img width="648" height="195" alt="image" src="https://github.com/user-attachments/assets/881f9a15-6768-49ee-8a54-da8157ab400a" />
 
-- Metadata flag: `includesLibraries`
-- Folder: `Libraries/`
-- Refer to the [[Including libraries|Including-libraries]] to learn about making this type of modification with the SDK.
+Then, paste them into the subfolder above the solution in our local Git repository (and delete the original temporary mod under the default ModsSource folder in AppData):
 
-This is a very powerful type of mod content enabled by C#/Unity's reliance on editable interpreted language (IL): ability to load libraries that can patch game logic and execute new code.
+<img width="617" height="200" alt="image" src="https://github.com/user-attachments/assets/8d8bd966-534d-4fce-b004-09fe24b8e040" />
 
-* This feature is partially enabled by a popular library called [Harmony](https://harmony.pardeike.net/) - we've already been using it, but for internal needs, like patching Unity Editor UI
-* It is recommended that you read [Harmony documentation](https://harmony.pardeike.net/articles/intro.html) if you're a programmer interested in creating a library mod.
-* The mod system tries to discover all assemblies in Libraries folder, like `Mods/[ModName]/Libraries/MyLibrary.dll`
-* It then fetches types from that assembly and tries to find a class inheriting from special type `ModLink` - if found, it's instantiated, filled with data, and has a special entry method invoked
-* `ModLink` provides an entry point to modders: you can declare an override to `OnLoad` method in it, executing arbitrary code; you get access to full mod metadata (so you know where you are, what mod you're in, what other mods are loaded) and access to the Harmony patcher object, allowing you to modify code in PB.
+With the mod project files now residing in a new location, tell the SDK to scan for mod projects in an additional folder. Open the Settings foldout on top of the Mod Manager, expand `Custom Project Folders`, add a new folder with `+` then select your root folder (above PB_Library) as a target:
 
-![mods_content_libraries_02.png](https://github.com/BraceYourselfGames/PB_ModSDK/blob/main/ModWindowImages/wiki/mods_content_libraries_02.png)
+<img width="755" height="474" alt="image" src="https://github.com/user-attachments/assets/099a8750-f75a-49ea-9159-558e18dc48ff" />
 
-General setup of a new library goes as follows:
+Click "Save Settings", then "Load All" to refresh the list of loaded mods. If the old `PB_Library` from ModsSource persists in the list, recompile or restart the Editor. Your externally stored `PB_Library` mod should be in the list and should show the external path above the metadata:
 
-* Create a .NET Class Library (.dll) project in Visual Studio Community, Rider or other .NET IDE, targeting .NET Framework 4.7.2
-* Add the following references to it from your install folder (e.g. `SteamGames/Phantom Brigade/PhantomBrigade_Data/Managed/`):
-  * `0Harmony.dll`
-  * `Assembly-CSharp.dll`
-  * `Assembly-CSharp-firstpass.dll`
-  * `Entitas.dll`
-  * `System.dll`
-  * `UnityEngine.dll`
-* Create a `ModLink.cs` file
-* In it, wrap everything in your own custom namespace, ideally matching the `id` field in your `metadata.yaml` , e.g. `ModTest`
-* Declare a class inheriting from type `ModLink`, e.g. public class `ModTestLink : ModLink`
-  * In that class, declare an override method OnLoad with this signature: `public override void OnLoad (Harmony harmonyInstance)`
-  * If needed, implement any custom logic originating from this starting point. For instance, you have access to `metadata` field that can tell you what folder you're working with, what mod is this library loaded in, etc; access `ModManager.loadedMods` to interact with other mods, access any game classes, perform custom patching procedures using `Harmony` object passed into the method etc.
-* Declare a plain class called `Patches`
-  * Declare any number of subclasses annotated with Harmony patch attributes within that class, for example: `[HarmonyPatch (typeof (PhantomBrigade.GameController), MethodType.Normal), HarmonyPatch ("Initialize")]`
-  * All of these patches will be applied automatically unless you declare `OnLoad` override and comment out `base.OnLoad (harmonyInstance)` call in it.
-* Build the .dll, place it in Libraries folder of your mod
-* You are free to get into the logic setting up scenario units and changing how they are generated. You are also free to override how post-deserialization code in some data container works, changing how weapon efficiency is explained to AI, you are free to prefix, postfix or entirely replace any method you want modified - sky's the limit. Most mods changing logic or implementing new systems in Unity games such as Rimworld, Oxygen not Included, KSP and others operate on a similar principle.
+<img width="754" height="258" alt="image" src="https://github.com/user-attachments/assets/356ad8b1-ba2a-48ac-8212-afe509acb88a" />
+
+Next, it's time to show the Mod SDK where the built library .dll file is, so that it gets copied into an appropriate folder when the mod is exported. Start by adding the DLL data block at the bottom of the mod project editor: 
+
+<img width="749" height="284" alt="image" src="https://github.com/user-attachments/assets/e2dd779c-7e49-490b-8ffb-eaabd49f46f2" />
+
+Add a file entry, set it to Relative mode, click the folder icon to open the file selector window and navigate to `PB_Library/obj/Release` to find the `PB_Library.dll`:
+
+<img width="754" height="482" alt="image" src="https://github.com/user-attachments/assets/e7b53a9f-4e9c-4baf-983e-dc80206517f5" />
+
+You should end up with something that looks like this (don't forget to save the mod project and commit the changes to Git!) It's a fairly robust With the saved path being relative to the project root and with the mod project files being stored under your repository root, your mod project can be cloned to any path and will continue working no matter where you download it.
+
+<img width="742" height="181" alt="image" src="https://github.com/user-attachments/assets/22ebbe94-cd9a-48d9-a215-dd4b3d2e3723" />
+
+Time to click `Export to user`. If the library path is correct, you will see this in the export folder:
+
+<img width="635" height="181" alt="image" src="https://github.com/user-attachments/assets/ca3af776-4475-4bb8-9134-beb7db92b177" />
+
+# Ingame test
+
+After booting up the game, it looks like the patch is working!
+
+If you hit an error, there are a few things you can use to troubleshoot the issue:
+
+- Watch out for warnings displayed by the mod system on game startup
+- Check the Mods screen in the game to see if your mod has an exclamation mark above. If it does, it has errors and has been skipped. Hover over the warning icon to see the error details in the tooltip and use RMB/LMB to scroll through error messages if there are multiple errors.
+- Check the in-game console for warnings and errors. It can be opened in developer mode using Shift+Ctrl+F11.
+- Finally, check the [game log files](https://docs.unity3d.com/6000.3/Documentation/Manual/log-files.html) in case the issue can not be seen anywhere else. If you still have nothing to go on, try adding logging to your `ModLink` class and your patches to try and narrow down the part that doesn't work

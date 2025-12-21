@@ -162,31 +162,49 @@ The most important source of data for all units. A config that defines nearly ev
 <img width="371" height="171" alt="image" src="https://github.com/user-attachments/assets/45fedf19-0d1d-4e7a-956b-800bb75b4906" />
 
 **Blueprints**<br>
-...
+Configs defining body plans, part compatibility, 3D asset references and other values that differ between each unit type.
+- We do not recommend creating new unit blueprints unless you have mastered modding of UnitPresets, PartPresets, Subsystems, PartSockets, SubsystemHardpoints, unless you have a very good reason for avoiding every single existing blueprint and unless you have a plan for making existing body prefabs compatible with your new blueprint. Majority of potential unit changes can be accomplished without creating new unit blueprints, via UnitPresets and other means (for example, bosses do not utilize new unit blueprints at all).
 
 **Checks**<br>
-...
+Pre-flight checks for units that run every time unit state changes in overworld and every time you prepare to enter a mission.
+- Checks marked as warnings show up in unit tooltips.
+- Checks marked as critical errors will block deployments.
 
 **Composites**<br>
-...
+Complex data container primarily used for defining bosses. Allows the game to glue multiple conventional units into a single meta-unit (hence the name "composite").
+- All constituent units must belong to `unit_system` blueprint, and therefore must have only one socket.
+- The trios of UnitPresets + PartPresets + Subsystems utilized in bosses are usually created via the `UtilityUnitSystemBuilder` component available on the Units object above the Composites database inspector.
+- This database supports multi-parent inheritance. Carefully check the `parents` field and explore the parents configs or enable `Show Inheritance` in the View Options to show the full extent of the data on each config.
+- Each composite usually includes a layout (body plan referencing individual units, their local positions under the root unit) and a director (a special AI definition that is a tree of conditional nodes).
 
 🟨 **HitTables**<br>
-...
+Configs determining how hits from different precise directions directions (like 78 degrees to a unit right) translate to damage to the limited number of unit sockets (for example, "for a hit from the right quarter arc, there's a 60% chance the damage goes to an arm and a 40% chance it goes to legs").
 
 **PerformanceClasses**<br>
-...
+Configs defining ranges of specific stats and declaring user facing icons and text associated with that range. They help the UI summarize unit stats to players (e.g. display whether a unit is fast, heavy etc).
 
-**Presets**<br>
-...
+*️⃣ **Presets**<br>
+UnitPresets are similar to PartPresets, but instead of being instructions for manufacturing an individual part, they are instructions for manufacturing a unit.
+- This database supports multi-parent inheritance. Carefully check the `parents` field and explore the parents configs or enable `Show Inheritance` in the View Options to show the full extent of the data on each config.
+- `Part Tag Preferences` allow for loosely restricting which parts appear on entire _groups of sockets_ like the full body. Useful for restricting armor.
+- `Parts` allow for specifying content of individual sockets. Typically used to set weapons.
+- Each per-socket override can override or filter for parts, and even override subsystems _independently from part generators_. You can use UnitPreset to force a certain set of armor to spawn with a different reactor, bolt an additional subsystem hardpoint and subsystem instance that are not even present in the original PartPreset and so on.
+- In the developer mode, you can use `Num 7` in combat to browse and spawn UnitPresets directly. The `Generate` button in that developer menu is an invaluable tool for iterating on UnitPreset configs: it can show you how every condition you specify affects the final unit loadout and can be rerolled repeatedly to see all the random permutations.
 
 **Roles**<br>
-...
+Small configs with text and an icon attached. Can be referenced on units in combat to allow UI to display unit classification.
+- `Name override` toggle makes roles supercede customizable unit names. Useful for key enemy units (e.g. you can create a role reading "VIP", "Generator", "Key Target" etc.).
+- `Selectable` toggle makes a role selectable in the mech customization screen.
+- Consider sideloading additional sprites via the Textures folder if you are planning to add new Roles and require new icons.
 
 **Stats**<br>
-...
+Configs for stats referenced in subsystems. Most of the config consists of UI inputs, determining display format, locations where a stat can be displayed, etc.
 
 **Status**<br>
-...
+Status effects that can affect a unit.
+- A very powerful tool that can be triggered from subsystems, pilot traits and a myriad of other sources. Status effects are used to implement "Well rested" and "Exhausted" mechanic, overheat burn mechanic, electrical and incendiary weapons etc.
+- Referenced in the buildup section of weapon subsystems
+- Can execute completely arbitrary effects on attachment, expiration, tick etc.
 
 ## Collections / Pilots
 

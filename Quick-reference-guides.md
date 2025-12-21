@@ -252,19 +252,27 @@ Configs for pilot classes. Conceptually similar to unit blueprints and especiall
 <img width="318" height="258" alt="image" src="https://github.com/user-attachments/assets/f921a046-8f1c-421a-a075-fb4bcd223e9b" />
 
 **Actions**<br>
-...
+Actions available to units in combat. Automatically refreshed when unit state changes (e.g. a unit loses a limb) and every time a new turn begins.
+- Actions can be used for a myriad of different purposes ranging from simple attacks to special abilities linked to subsystems, pilots or unit types.
 
-🟨 **AITargetingProfiles**<br>
-...
+**AITargetingProfiles**<br>
+Config determining weights given to different factors affecting how high of a priority each potential player unit is to a given AI unit. Referenced from UnitPresets and unit spawn slots. We do not recommend modifying this database unless you are familiar with the combat AI code and know how each of the weighted factors is determined.
 
-**Areas**<br>
-...
+*️⃣ **Areas**<br>
+Levels used in combat and their metadata (tags, spawn positions, trigger volumes etc.)
+- This is a special database that consists of more than one file per entry. Instead of each level being a solo .yaml file in a shared folder, each level is a subfolder named after the data key. Inside that subfolder, there is the main config `main.yaml` and a large number of additional files encoding the level structure and properties.
+- This database can not be filtered. Use the dropdown on top of the inspector to view one entry at a time.
+- The shape of the level is modified through a separate component called `AreaManager` (`Area` in the hierarchy of `game_extended_sdk` scene). Once you click `Select` on a chosen Area config, you will see a button allowing you to quickly jump to the level editor. Make sure you have [[installed the optional assets|Installing-the-optional-assets]], otherwise the level editor will not be available.
+- Most areas are filtered by tag and not referenced by exact key. This means that any level you add to the game will naturally appear in standard missions, provided it has appropriate tags.
+- The subject of creating new levels warrants a separate tutorial, similarly to creating new regions. Check out the [[Creating new levels|Creating-new-levels]] tutorial to learn more.
 
 **Biomes**<br>
-...
+A config determining how the landscape and vegetation appear in combat. Controls ground textures, vegetation color, presence of snow and other related values. 
+- Referenced from ProvinceLandscape layers. This allows, for example, making fights in the snow-capped peaks load into snowy biomes while making fights at lower ground load into green biomes.
+- Can be optionally filtered or directly set from scenarios and points, forcing certain POIs or missions to have a fixed biome (see the capital fight configs, first province POI configs etc).
 
 🟨 **Modifiers**<br>
-...
+Legacy system unused in 2.0. Was used to modify content of scenarios, e.g. removing escalation based reinforcements.
 
 **QualityTables**<br>
 ...
@@ -272,7 +280,7 @@ Configs for pilot classes. Conceptually similar to unit blueprints and especiall
 🟨 **Reinforcements**<br>
 ...
 
-**ScenarioComms**<br>
+*️⃣ **ScenarioComms**<br>
 ...
 
 **ScenarioCommsSource**<br>
@@ -281,7 +289,7 @@ Configs for pilot classes. Conceptually similar to unit blueprints and especiall
 **ScenarioGroups**<br>
 ...
 
-**Scenarios**<br>
+*️⃣ **Scenarios**<br>
 ...
 
 **Stats**<br>
@@ -290,7 +298,7 @@ Configs for pilot classes. Conceptually similar to unit blueprints and especiall
 **Strikes**<br>
 ...
 
-**UnitGroups**<br>
+*️⃣ **UnitGroups**<br>
 ...
 
 ## Collections / Other

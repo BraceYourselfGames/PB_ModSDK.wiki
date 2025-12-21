@@ -211,31 +211,41 @@ Status effects that can affect a unit.
 <img width="391" height="168" alt="image" src="https://github.com/user-attachments/assets/8c17e6ea-2775-4d08-aabc-75d417889650" />
 
 **AppearancePresets**<br>
-...
+Configs describing the full appearance of a pilot. Optionally referenced in `CreatePilot` functions and combat unit customization data blocks to override randomly generated appearances. Similar data structure to pilot appearance configs in player saves (opening YAML files for AppearancePresets and player saves side by side is a quick way to fill these configs).
 
-**AppearanceProperties**<br>
-...
+🟨 **AppearanceProperties**<br>
+Configs for individual customizable properties in the pilot appearance editor. We do not recommend modifying this database, it's mainly a convenience database for UI systems and no useful moddable surface. Refer to global Pilots database if you're after adding new customization options.
 
 **Checks**<br>
-...
+Pre-flight checks for pilots that run every time pilot state changes in overworld and every time you prepare to enter a mission.
+- Checks marked as warnings show up in pilot tooltips.
+- Checks marked as critical errors will block deployments.
 
 🟨 **Events**<br>
-...
+Metadata for pilot events: game state changes involving pilots that are called out by the game and can be tapped by pilot traits.
+- The main moddable field is the experience value attached to some of the events.
+- We do not recommend modifying anything else in this database.
 
 🟨 **Personalities**<br>
-...
+Configs for sets of animations randomly attached to pilots. The personalities have no effect on gameplay and are tightly coupled to animation assets built into the game, so we do not recommend modifying this database.
 
 **Profiles**<br>
-...
+Special configs used to create persistent pilots: enemy aces created from special province Modifiers and persisted between several fights. Each config lets you declare a unit the ace spawns with, special logic, responses to various key events like deployment or defeats, and even a basic AI system running on top of standard unit AI (for conditional special attacks etc). 
+- Profile key can be changed over the course of pilot life. The built-in ace pilot ("Major Payload") switches profile keys each time he is defeated, which is how the game makes that pilot appear in a new mech with altered behavior and dialog every time you face him.
 
 **Stats**<br>
-...
+Metadata for pilot stats. Primarily referenced from Traits database.
+- We do not recommend modifying any existing stat names, or values (outside of UI display fields and limits), as some of the existing stat configs are tightly coupled to game logic.
+- Stats prefixed with `ability_` with an `Action Link` data block are used to track the number of charges for performing an ability (combat Action)
+- `Target Unit Part` data block can be used to make a pilot stat affect any mech stat on all or select parts. This can be used to create a wide variety of pilot traits affecting piloted mechs.
 
 **Traits**<br>
-...
+Random perks generated in the progression tree of each pilot. 
+- The tags on the traits are extremely important. Carefully reference tags on existing traits when creating new traits and examine how slots under pilot Types filter for traits by tag. Correctly assigned tags allow any new traits you add to correctly appear in random pilot generation. 
+- Traits can be used to execute completely arbitrary logic on any pilot event. This is an extremely powerful tool that can be used for anything from simple heal-on-kill perks to special behavior attached to enemy ace pilots.
 
 **Types**<br>
-...
+Configs for pilot classes. Conceptually similar to unit blueprints and especially PartPresets, featuring a sequence of trait slots attached to different levels, with potential candidate traits filtered by tags. Refer to the [[Creating pilot classes|Creating-pilot-classes]] tutorial to learn more.
 
 ## Collections / Combat
 

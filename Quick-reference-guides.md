@@ -85,8 +85,19 @@ A special database defining custom campaign modes. Each config not marked `hidde
 
 <img width="403" height="90" alt="image" src="https://github.com/user-attachments/assets/b4b5689f-db55-4cc7-973b-c6f20fd039f6" />
 
-**Starts**<br>
-...
+**Resources**<br>
+Configs for resources used in overworld mechanics, such as camp supplies, unit cores, part components etc.
+
+**WorkshopCategories**<br>
+Categories for the workshop screen at the mobile base.
+
+**WorkshopProjects**<br>
+Projects that player can build in the workshop. 
+- Largely unused in 2.0 after the redesign of the workshop crafting for parts and subsystems, only used for non-part, non-subsystem workshop projects such as building mechs or resource conversions. 
+- Do not create workshop projects for modded items like in 1.0, inheriting from existing Subsystem/PartPreset with `workshopInfo` or declaring `workshopInfo` separately will automatically register your part/subsystem into the workshop system.
+
+**WorkshopVariants**<br>
+Sets of changes that can be applied to workshop projects. Largely unused in 2.0, previously used for letting players select different output rarities with different final cost etc.
 
 ## Collections / Equipment
 

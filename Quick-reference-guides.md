@@ -14,19 +14,19 @@ The databases marked with the *️⃣ icon are very frequently used, tie into im
 
 <img width="421" height="313" alt="image" src="https://github.com/user-attachments/assets/07671d88-b5e5-491a-863a-83f1e3404f49" />
 
-**CampaignSteps**<br>
+*️⃣ **CampaignSteps**<br>
 Key 2.0 DB. The highest level of data for the overworld campaign, defines the overarching step your campaign is at. Key elements:
 - What happens on entry to a province with this step (typically, a quest starts)
 - What happens on liberation of a province when in this step (typically, next province selection quest begins, a victory event etc.)
 - What the the possible branches continuing from this step (e.g. does the campaign let you to go to the capital or does it loop back to another run of a different step)
 - For each branch, what are the possible province links (for example, if you're in a branch not qualified to approach the capital, what are the two provinces you can access, how are these provinces randomly decided, what are the modifiers and level of these provinces etc)
 
-**Quests**<br>
+*️⃣ **Quests**<br>
 Key 2.0 DB. Second highest level of data for the overworld campaign. Defines the objectives, reactions to events and stages you go through while within a particular province. Key elements:
 - Quest steps: akin to stages of a combat scenario or pages of a dialog tree. Each step has their own objectives, text, reactions to events, effects on start and end, a link to next step etc.
 - Shared effects: sets of functions that can be invoked by a key to reduce data duplication, typically called from multiple places within the steps. Can include reused elements like spawning question mark events, refreshing missions on the map, spawning patrols etc.
 
-**Interactions**<br>
+*️⃣ **Interactions**<br>
 Key 2.0 DB. Supercedes the old Events DB from 1.0. Defines the interaction events (dialogs) you encounter in the overworld.
 - The interactions include the contextual events (such as dialogs upon approaching the frontline bases and enemy missions), fullscreen events (such as multi-choice screens between liberation phases) and immersive events (such as narrative beats with video backgrounds you see when traveling to a new province). 
 - One of the most powerful tools for integrating new content in mods: for instance, creating a high-priority interaction event that requires a frontline base and absence of a certain memory key, then sets that memory key when opened is a really simple way to quickly give the players new items introduced in a mod.
@@ -34,47 +34,52 @@ Key 2.0 DB. Supercedes the old Events DB from 1.0. Defines the interaction event
 **PointsOfInterest**<br>
 Key 2.0 DB. Supercedes the old EntityBlueprints DB from 1.0. Defines the points you see on the overworld map, including the mobile base, enemy missions, frontlines and question mark events.
 
-**Rewards**<br>
+*️⃣ **Rewards**<br>
 Key 2.0 DB. Defines the rewards (or more precisely, rules for generating randomized rewards) that can be referenced from points of interest and interactions.
 
-**Modifiers**<br>
-Key 2.0 DB. Defines the province modifiers that are referenced by province links within campaign branches within campaign steps. Province modifiers are a very powerful way to modify how a province plays out, so make sure to thoroughly check built-in modifiers to learn the possibilities. They can range from simple multipliers to something like drastically altering liberation quests or injecting large modifications into every fight, up to deploying enemy ace pilots.
+*️⃣ **Modifiers**<br>
+Key 2.0 DB. Defines the province modifiers that are referenced by province links within campaign branches within campaign steps. Province modifiers are a very powerful way to modify how a province plays out, so make sure to thoroughly check built-in modifiers to learn the possibilities. 
+- They can range from simple multipliers to something like drastically altering liberation quests or injecting large modifications into every fight, up to deploying enemy ace pilots.
+- Most effects are not referenced by name and are discovered via tags.
 
 **BaseEffects**<br>
-...
+Individual effects encountered by players after finishing camping or resupplying. Can trigger global game state changes or relate to modifying one of the mechs or pilots a player has selected during camping.
+- Effects can declare conditions (for example, completing workshop projects is conditional on having workshop projects; a pilot having regrets about friendly fire is conditional on a memory of that incident etc.). 
+- Most effects are not referenced by name and are discovered via tags.
 
 **BaseEffectSequences**<br>
-...
+Sequences of BaseEffects that tell the game what should occur during a given type of a time skip (camp, resupply, travel). This is the DB to modify if you're after inserting additional deterministic effects into these mechanics (e.g. subtracting -1 quest progress at every camp stop).
 
 **BaseParts**<br>
-...
+Base upgrades. Can modify base stats and execute arbitrary effects on installation or on load.
+- We recommend using on-load effects for any effects that can be safely called multiple times without compounding consequences. For example, a base upgrade that unlocks a certain workshop blueprint should use on-load effects, so that any user loading a save with that upgrade retroactively acquires it.
 
 **BaseStatGroups**<br>
-...
+Simple database defining groups of base stats displayed in the base upgrade screen sidebar.
 
 **BaseStats**<br>
-...
+Numerical stats for the mobile base. Have no innate effects. Stats values are calculated based on installed BaseParts and their effects on the world depend on the various game systems reading those stats.
 
-**EntityActions**<br>
-...
+**OverworldActions**<br>
+Largely deprecated database defining overworld actions: special entities that exist over time and can execute effects on start, over time or at expiration. Used for campaign objectives, repair mechanics and more in 1.0; no longer used for anything but workshop queue in 2.0.
 
 **FactionBranches**<br>
-...
+Definitions for the branches of enemy forces (army, reserves, spec ops etc.). Branches are primarily defined by filters: they filter UnitGroup tags (squad definitions), UnitPreset tags (individual unit definitions) and PartPreset tags (items equipped on units, per socket).
 
 **Memories**<br>
-...
+This database defines optional metadata for persistent memory keys. Persistent memory is a string/float map (dictionary) available on every pilot, mech and overworld entity, including the mobile base. The memory DB allows the game to reason about the memories of different entities, e.g. determine whether some memories need to be cleared on travel or determine how to present a memory on the screen.
 
 **NameGroups**<br>
-...
+Used by PointOfInterest configs, these configs are presets for name randomization (town names, military base names, convoy names etc). Rarely seen in the game, since most of the POIs players encounter are hostile mission sites that do not have a visible name.
 
-**ProvinceLandscapes**<br>
-...
+*️⃣ **ProvinceLandscapes**<br>
+Metadata for the visual aspect of a province. They reference a 3D asset and provide information about where different types of PointsOfInterest can appear, which biome and weather can appear at which altitude, the rules for generating trees etc. See the [[Creating new regions|Creating-new-regions]] tutorial for more information.
 
-**Provinces**<br>
-...
+*️⃣ **Provinces**<br>
+Metadata for the high-level properties of a province. Includes name, description, rules for being visible on the world map, tags that determine how links in branches in CampaignSteps filter for a province to select, position on the world map, etc. See the [[Creating new regions|Creating-new-regions]] tutorial for more information.
 
 **Starts**<br>
-...
+A special database defining custom campaign modes. Each config not marked `hidden: true` will add a button next to `Full Campaign` and `Quick Start` options in the New Game menu (provided that global overworld settings in `overworld.yaml` have `customStartAllowed: true`).
 
 ## Collections / Economy
 

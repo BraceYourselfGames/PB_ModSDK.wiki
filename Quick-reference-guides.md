@@ -8,7 +8,7 @@ All databases are available through the `DataModel` prefab and are split into Co
 
 The databases marked with the *️⃣ icon are very frequently used, tie into important parts of the game or are otherwise a great fit for modding. In contrast, we recommend ignoring databases marked with 🟨 or 🟥 icons. They can be useful as a reference in some special cases, but generally, they are better left alone:
 - 🟨 - Modification not recommended
-- 🟥 - Modification not supported
+- 🟥 - Modification not supported or the database is no longer in use
 
 ## Collections / Overworld
 
@@ -271,26 +271,29 @@ A config determining how the landscape and vegetation appear in combat. Controls
 - Referenced from ProvinceLandscape layers. This allows, for example, making fights in the snow-capped peaks load into snowy biomes while making fights at lower ground load into green biomes.
 - Can be optionally filtered or directly set from scenarios and points, forcing certain POIs or missions to have a fixed biome (see the capital fight configs, first province POI configs etc).
 
-🟨 **Modifiers**<br>
-Legacy system unused in 2.0. Was used to modify content of scenarios, e.g. removing escalation based reinforcements.
+🟥 **Modifiers**<br>
+Combat modifiers were removed from the game with 2.0. What was previously implemented using combat modifiers can be implemented via modification of PointsOfInterest, province modifiers and conditionally injected scenario parents.
 
 **QualityTables**<br>
 ...
 
-🟨 **Reinforcements**<br>
-...
+🟥 **Reinforcements**<br>
+External reinforcements were removed from the game with 2.0. Similar functionality can be achieved via the conditional parent injection feature of the scenario system. Check out scenarios with `inj_` prefix to learn more.
 
 *️⃣ **ScenarioComms**<br>
-...
+Combat dialog. Each dialog is attributed to a specific source and can contain multiple lines. Depending on selected modes, multiple lines can be treated as random variations or a sequence that advances every time a dialog is triggered.
 
 **ScenarioCommsSource**<br>
-...
+The speakers the dialog is attributed to.
 
 **ScenarioGroups**<br>
-...
+Classification configs for scenarios. Similar to equipment groups: require specific tags to be present on a scenario for that scenario to be classified as having a given group. The group with a highest priority provides displayed scenario name and description, lower priority groups are displayed as hints in the mission information UI.
 
 *️⃣ **Scenarios**<br>
-...
+Mission blueprints. One of the most important and feature rich databases in the entire game. 
+- This database supports multi-parent inheritance. Carefully check the `parents` field and explore the parents configs or enable `Show Inheritance` in the View Options to show the full extent of the data on each config.
+- Most scenarios consist of steps (similar to dialog steps) and states (objectives and conditional reactions).
+- Check out the [[Creating scenarios|Creating-scenarios]] tutorial (TBD) to learn more.
 
 **Stats**<br>
 ...

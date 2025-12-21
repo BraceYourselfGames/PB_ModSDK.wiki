@@ -128,23 +128,34 @@ Parts are containers for subsystems and PartPresets are effectively blueprints t
 - This database supports multi-parent inheritance. Carefully check the `parents` field and explore the parents configs or enable `Show Inheritance` in the View Options to show the full extent of the data on each config.
 - The most important field in PartPresets is `genSteps` (generation steps). Carefully check `genSteps` on existing equipment and on base configs like `body_top`, `body_arm` and `body_bottom` to learn how equipment generation is structured.
 
-**PartSockets**<br>
-...
+🟨 **PartSockets**<br>
+Sockets are slots in units that parts are attached to. Referenced in the body plan dictionary in the UnitBlueprints database (defining which part slots a unit type possesses) and on the PartPreset definitions (defining where a part can be installed into).
+- We do not recommend adding more sockets to the game without careful consideration. Each new socket requires support on the unit prefabs (which are not modifiable without code injection) and is only necessary if you are after giving a mech a separately leveled, separately visualized and separately controlled part. 
+- A common idea is adding new sockets to attempt making quadruped mechs, weapon arms, additional arms etc. Unfortunately, all of these ideas can not be realized without hundreds or even thousands of additional animation clips, IK setups and lines of animation code. The mechs in Phantom Brigade are closer to playable characters in third person action games than to units in RTS games, and are not possible to extend in this manner without a qualified animator and direct access to the source project.
+- We recommend working within the constraints of existing sockets and experimenting with adding new unit Hardpoints (slots within parts) if you're after expanding the depth of unit customization. Subsystems do not have the same issues with parent transforms, animations, IK and other complexities that a new socket would involve.
 
 🟨 **Recoil**<br>
-...
+Configs determining how the recoil is animated in combat. Referenced from the activation data block in weapon subsystems.
 
 **Shockwave**<br>
-...
+Configs determining the shape and timing of shockwaves created by melee attacks.
+- We strongly discourage modifying built-in shockwave configs, as they were fine-tuned to match specific dimensions and timing of built-in mech animations.
+- New shockwave types can be potentially added to differentiate modded melee weapons.
+- Each new config must have a counterpart with an `_inv` suffix depicting an inverted attack (to support melee weapons held in the left hand or melee attacks inverted via Ctrl). 
 
 **SubsystemHardpoints**<br>
-...
+Slots for installing subsystems. Referenced in PartPresets (specifically in `AddHardpoint` steps under the generation steps lists, defining subsystem slots added to each part) and on subsystem blueprints (defining where a given subsystem can be mounted to).
 
 **SubsystemStatDistributions**<br>
-...
+Used to simplify definitions for external armor subsystems. 
+- Effectively a set of multipliers that totals 100% that can be used on a subsystem and checks its hardpoint to determine how to multiply the stats from its parent. Examine the subsystems like `armor_[set name]_head`, `armor_[set name]_leg` etc. to see how distribution applies.
+- Due to a bug in the SDK, the field might not appear in the inspector. This should not be a significant blocker since there is only one stat distribution available (`armor`) and we expect new `armor_[set name]_*` configs to be created by duplicating equivalent configs from existing sets. 
 
 *️⃣ **Subsystems**<br>
-...
+The most important source of data for all units. A config that defines nearly everything you can think of about an item within a unit: stats, visuals, activation and projectile (if it's a weapon), user facing text, tags etc.
+- The tags on subsystem blueprints are extremely important. Subsystems are often filtered instead of referenced by tag. Carefully review tags on subsystems themselves and on PartPresets and other filters. Try to base new subsystems on existing subsystems in the same role to ensure you start from correct set of tags.
+- This database supports parent inheritance. Carefully check the `parent` field and explore the parent configs or enable `Show Inheritance` in the View Options to show the full extent of the data on each config.
+- This database makes extremely heavy use of optional fields. Keep an eye out for the optional component dropdown in the bottom right of each config and do not use plaintext YAML to learn the full available surface of this config. There are optional fields within optional fields within optional fields (such as optional inputs into the guided flight program of projectile data block).
 
 ## Collections / Units
 

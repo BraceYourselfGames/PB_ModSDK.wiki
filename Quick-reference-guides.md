@@ -30,6 +30,8 @@ Key 2.0 DB. Second highest level of data for the overworld campaign. Defines the
 Key 2.0 DB. Supercedes the old Events DB from 1.0. Defines the interaction events (dialogs) you encounter in the overworld.
 - The interactions include the contextual events (such as dialogs upon approaching the frontline bases and enemy missions), fullscreen events (such as multi-choice screens between liberation phases) and immersive events (such as narrative beats with video backgrounds you see when traveling to a new province). 
 - One of the most powerful tools for integrating new content in mods: for instance, creating a high-priority interaction event that requires a frontline base and absence of a certain memory key, then sets that memory key when opened is a really simple way to quickly give the players new items introduced in a mod.
+- This database supports multi-parent inheritance. Carefully check the `parents` field and explore the parents configs or enable `Show Inheritance` in the View Options to show the full extent of the data on each config.
+- To reduce data duplication, the options in steps of interactions can be taken from other interactions (for example, a "Continue" option is mostly defined in one place and reused elsewhere). Keep an eye out for `optionsReused` data blocks under steps or text/data reuse data blocks under options.
 
 **PointsOfInterest**<br>
 Key 2.0 DB. Supercedes the old EntityBlueprints DB from 1.0. Defines the points you see on the overworld map, including the mobile base, enemy missions, frontlines and question mark events.
@@ -104,19 +106,27 @@ Sets of changes that can be applied to workshop projects. Largely unused in 2.0,
 <img width="345" height="200" alt="image" src="https://github.com/user-attachments/assets/375cc27c-5704-4d2e-87be-bc1f91dee2d8" />
 
 **Groups**<br>
-...
+Categories of parts or subsystems. Used to allow players to filter items in their inventories and to display subtitles/expanded descriptions when inspecting items. Based on tags assigned to Subsystems or PartPresets.
 
 **Lights**<br>
-...
+Lighting profiles for firing weapons in combat. Unrelated to other special effects like muzzle flashes and smoke, concerned strictly with light. Referenced from Activation data blocks in Subsystems.
 
-**Liveries**<br>
-...
+*️⃣ **Liveries**<br>
+Materials & colors that can be applied to mechs. Immediately available to players when added to the game. 
+- We recommend referencing existing livery configs to learn how to use smoothness, metalness (material) and other properties in this config
+- We also recommend configuring the priority field and giving your livery filenames a consistent prefix to ensure they show up next to each other in the in-game grid
+- The name and source fiels are remnants of Early Access UI and are not used in the game
 
 **LiveryPresets**<br>
-...
+Presets determining how an entire unit can be painted using one or more liveries (at the root level, socket level and/or hardpoint level). Describes unit customization in a way similar to player-facing livery customization screen. 
+- Used to differentiate different branches of the invasion forces and different squad types within these branches.
+- This database supports parent inheritance. Carefully check the `parent` field and explore the parents configs or enable `Show Inheritance` in the View Options to show the full extent of the data on each config.
 
-**PartPresets**<br>
-...
+*️⃣ **PartPresets**<br>
+Parts are containers for subsystems and PartPresets are effectively blueprints telling the game how to create parts. They are one of the main data types related to units in Phantom Brigade.
+- To make an analogy, each part in player inventory is akin a concrete manufactured car, whereas a PartPreset is a _model_ of that car. Each PartPreset describes how to assemble that model, what it's called etc. Once an item is created, it maintains a soft reference to the PartPreset but can be modified further over time.
+- This database supports multi-parent inheritance. Carefully check the `parents` field and explore the parents configs or enable `Show Inheritance` in the View Options to show the full extent of the data on each config.
+- The most important field in PartPresets is `genSteps` (generation steps). Carefully check `genSteps` on existing equipment and on base configs like `body_top`, `body_arm` and `body_bottom` to learn how equipment generation is structured.
 
 **PartSockets**<br>
 ...
@@ -133,7 +143,7 @@ Sets of changes that can be applied to workshop projects. Largely unused in 2.0,
 **SubsystemStatDistributions**<br>
 ...
 
-**Subsystems**<br>
+*️⃣ **Subsystems**<br>
 ...
 
 ## Collections / Units

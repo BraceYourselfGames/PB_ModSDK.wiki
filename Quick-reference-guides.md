@@ -103,30 +103,176 @@ Sets of changes that can be applied to workshop projects. Largely unused in 2.0,
 
 <img width="345" height="200" alt="image" src="https://github.com/user-attachments/assets/375cc27c-5704-4d2e-87be-bc1f91dee2d8" />
 
+**Groups**<br>
+...
+
+**Lights**<br>
+...
+
+**Liveries**<br>
+...
+
+**LiveryPresets**<br>
+...
+
+**PartPresets**<br>
+...
+
+**PartSockets**<br>
+...
+
+**Recoil**<br>
+...
+
+**Shockwave**<br>
+...
+
+**SubsystemHardpoints**<br>
+...
+
+**SubsystemStatDistributions**<br>
+...
+
+**Subsystems**<br>
 ...
 
 ## Collections / Units
 
 <img width="371" height="171" alt="image" src="https://github.com/user-attachments/assets/45fedf19-0d1d-4e7a-956b-800bb75b4906" />
 
+**Blueprints**<br>
+...
+
+**Checks**<br>
+...
+
+**Composites**<br>
+...
+
+**HitTables**<br>
+...
+
+**PerformanceClasses**<br>
+...
+
+**Presets**<br>
+...
+
+**Roles**<br>
+...
+
+**Stats**<br>
+...
+
+**Status**<br>
 ...
 
 ## Collections / Pilots
 
 <img width="391" height="168" alt="image" src="https://github.com/user-attachments/assets/8c17e6ea-2775-4d08-aabc-75d417889650" />
 
+**AppearancePresets**<br>
+...
+
+**AppearanceProperties**<br>
+...
+
+**Checks**<br>
+...
+
+**Events**<br>
+...
+
+**Personalities**<br>
+...
+
+**Profiles**<br>
+...
+
+**Stats**<br>
+...
+
+**Traits**<br>
+...
+
+**Types**<br>
 ...
 
 ## Collections / Combat
 
 <img width="318" height="258" alt="image" src="https://github.com/user-attachments/assets/f921a046-8f1c-421a-a075-fb4bcd223e9b" />
 
+**Actions**<br>
+...
+
+**AITargetingProfiles**<br>
+...
+
+**Areas**<br>
+...
+
+**Biomes**<br>
+...
+
+**Modifiers**<br>
+...
+
+**QualityTables**<br>
+...
+
+**Reinforcements**<br>
+...
+
+**ScenarioComms**<br>
+...
+
+**ScenarioCommsSource**<br>
+...
+
+**ScenarioGroups**<br>
+...
+
+**Scenarios**<br>
+...
+
+**Stats**<br>
+...
+
+**Strikes**<br>
+...
+
+**UnitGroups**<br>
 ...
 
 ## Collections / Other
 
 <img width="345" height="167" alt="image" src="https://github.com/user-attachments/assets/9c973289-925d-42bb-a54a-0e56f6e2f889" />
 
+**AssetPools**<br>
+...
+
+**Codex**<br>
+...
+
+**CutsceneVideo**<br>
+...
+
+**DifficultySettings**<br>
+...
+
+**GameSettings**<br>
+...
+
+**InputActions**<br>
+...
+
+**InputHints**<br>
+...
+
+**Tutorials**<br>
+...
+
+**UIColors**<br>
 ...
 
 ## Global

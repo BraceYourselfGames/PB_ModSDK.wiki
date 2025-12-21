@@ -121,7 +121,7 @@ Sets of changes that can be applied to workshop projects. Largely unused in 2.0,
 **PartSockets**<br>
 ...
 
-**Recoil**<br>
+🟨 **Recoil**<br>
 ...
 
 **Shockwave**<br>
@@ -149,7 +149,7 @@ Sets of changes that can be applied to workshop projects. Largely unused in 2.0,
 **Composites**<br>
 ...
 
-**HitTables**<br>
+🟨 **HitTables**<br>
 ...
 
 **PerformanceClasses**<br>
@@ -180,10 +180,10 @@ Sets of changes that can be applied to workshop projects. Largely unused in 2.0,
 **Checks**<br>
 ...
 
-**Events**<br>
+🟨 **Events**<br>
 ...
 
-**Personalities**<br>
+🟨 **Personalities**<br>
 ...
 
 **Profiles**<br>
@@ -205,7 +205,7 @@ Sets of changes that can be applied to workshop projects. Largely unused in 2.0,
 **Actions**<br>
 ...
 
-**AITargetingProfiles**<br>
+🟨 **AITargetingProfiles**<br>
 ...
 
 **Areas**<br>
@@ -214,13 +214,13 @@ Sets of changes that can be applied to workshop projects. Largely unused in 2.0,
 **Biomes**<br>
 ...
 
-**Modifiers**<br>
+🟨 **Modifiers**<br>
 ...
 
 **QualityTables**<br>
 ...
 
-**Reinforcements**<br>
+🟨 **Reinforcements**<br>
 ...
 
 **ScenarioComms**<br>

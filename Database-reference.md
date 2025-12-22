@@ -1,14 +1,18 @@
-> This article is a work in progress. Please check back later!
+Phantom Brigade is a sprawling project with a myriad of different systems and databases. It can be hard to know where to start. In this article, we'll try to provide a brief overview of each database. This reference is not as comprehensive as a fully fledged tutorial on each database, but we hope it could serve as a useful starting point.
 
-Phantom Brigade is a sprawling project with a myriad of different systems and databases. It can be hard to know where to start. In this article, we'll try to provide a brief overview of each database and the steps needed to create some commonly requested mods. These are not as comprehensive as fully fledged tutorials, but we hope they could serve as a useful starting point.
+# General notes
 
-# Database reference
+All databases are available through the `DataModel` prefab and are split into Collections and Global databases. The databases marked with the *️⃣ icon are very frequently used, tie into important parts of the game or are otherwise a great fit for modding. 
 
-All databases are available through the `DataModel` prefab and are split into Collections and Global databases. Collection databases have multiple files (e.g. individual items, pilot traits, dialogs and so on) while global databases only manage one file (like global physics settings). The databases a further split by domain like combat, overworld, etc.
-
-The databases marked with the *️⃣ icon are very frequently used, tie into important parts of the game or are otherwise a great fit for modding. In contrast, we recommend ignoring databases marked with 🟨 or 🟥 icons. They can be useful as a reference in some special cases, but generally, they are better left alone:
+In contrast, we recommend ignoring databases marked with 🟨 or 🟥 icons. They can be useful as a reference in some special cases, but generally, they are better left alone:
 - 🟨 - Modification not recommended
 - 🟥 - Modification not supported or the database is no longer in use
+
+# Collection databases
+
+<img width="720" height="495" alt="image" src="https://github.com/user-attachments/assets/03bd5c0e-1b2d-45a2-a405-d82ab5d4bcd5" />
+
+Collection databases have multiple files (e.g. individual items, pilot traits, dialogs and so on). The databases a further split by domain like combat, overworld, etc. You can filter the displayed entries using the Filter field. We strongly recommend always having the Filter on, as this changes the interface and provides more options, such as easily renaming and duplicating existing configs.
 
 ## Collections / Overworld
 
@@ -340,7 +344,7 @@ Linear tutorials displayed to the player at different moments throughout the gam
 **UIColors**<br>
 A utility database for various colors used in the UI. Doesn't cover every color that appears in the interfaces across the game, only used in some special cases requiring perceptually uniform hue variations.
 
-## Global
+# Global databases
 
 <img width="410" height="342" alt="image" src="https://github.com/user-attachments/assets/19fd9f55-07b7-422f-87e7-b78c1e234970" />
 

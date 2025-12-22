@@ -251,7 +251,7 @@ Random perks generated in the progression tree of each pilot.
 - Traits can be used to execute completely arbitrary logic on any pilot event. This is an extremely powerful tool that can be used for anything from simple heal-on-kill perks to special behavior attached to enemy ace pilots.
 
 **Types**<br>
-Configs for pilot classes. Conceptually similar to unit blueprints and especially PartPresets, featuring a sequence of trait slots attached to different levels, with potential candidate traits filtered by tags. Refer to the [[Creating pilot classes|Creating-pilot-classes]] tutorial to learn more.
+Configs for pilot classes. Conceptually similar to unit blueprints and especially PartPresets, featuring a sequence of trait slots attached to different levels, with potential candidate traits filtered by tags. Refer to the [[Creating pilot classes|Creating-pilot-classes]] tutorial (coming soon) to learn more.
 
 ## Collections / Combat
 
@@ -270,7 +270,7 @@ Levels used in combat and their metadata (tags, spawn positions, trigger volumes
 - This database can not be filtered. Use the dropdown on top of the inspector to view one entry at a time.
 - The shape of the level is modified through a separate component called `AreaManager` (`Area` in the hierarchy of `game_extended_sdk` scene). Once you click `Select` on a chosen Area config, you will see a button allowing you to quickly jump to the level editor. Make sure you have [[installed the optional assets|Installing-the-optional-assets]], otherwise the level editor will not be available.
 - Most areas are filtered by tag and not referenced by exact key. This means that any level you add to the game will naturally appear in standard missions, provided it has appropriate tags.
-- The subject of creating new levels warrants a separate tutorial, similarly to creating new regions. Check out the [[Creating new levels|Creating-new-levels]] tutorial to learn more.
+- The subject of creating new levels warrants a separate tutorial, similarly to creating new regions. Check out the [[Creating new levels|Creating-new-levels]] tutorial (coming soon) to learn more.
 
 **Biomes**<br>
 A config determining how the landscape and vegetation appear in combat. Controls ground textures, vegetation color, presence of snow and other related values. 
@@ -299,7 +299,7 @@ Classification configs for scenarios. Similar to equipment groups: require speci
 Mission blueprints. One of the most important and feature rich databases in the entire game. 
 - This database supports multi-parent inheritance. Carefully check the `parents` field and explore the parents configs or enable `Show Inheritance` in the View Options to show the full extent of the data on each config.
 - Most scenarios consist of steps (similar to dialog steps) and states (objectives and conditional reactions).
-- Check out the [[Creating scenarios|Creating-scenarios]] tutorial (TBD) to learn more.
+- Check out the [[Creating scenarios|Creating-scenarios]] tutorial (coming soon) to learn more.
 
 🟨 **Stats**<br>
 Configs for stats measuring various characteristics of a completed fight: duration, travel distance, damage, etc. We do not recommend modifying this DB, it mostly provides metadata for UI and the DB can't be used to introduce new stats without dedicated tracking code.

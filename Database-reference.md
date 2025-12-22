@@ -12,7 +12,9 @@ In contrast, we recommend ignoring databases marked with 🟨 or 🟥 icons. The
 
 <img width="720" height="495" alt="image" src="https://github.com/user-attachments/assets/03bd5c0e-1b2d-45a2-a405-d82ab5d4bcd5" />
 
-Collection databases have multiple files (e.g. individual items, pilot traits, dialogs and so on). The databases a further split by domain like combat, overworld, etc. You can filter the displayed entries using the Filter field. We strongly recommend always having the Filter on, as this changes the interface and provides more options, such as easily renaming and duplicating existing configs.
+Collection databases have multiple files (e.g. individual items, pilot traits, dialogs and so on). The databases a further split by domain like combat, overworld, etc. You can browse the files underpinning each database by opening the Settings foldout and clicking the folder icon next to the path. Make sure to check the View Options foldout available on many databases to see additional options (for example, "Show Inheritance" available on data with parent hierarchies).
+
+You can filter the displayed entries using the Filter field. We strongly recommend always having the Filter on, as this changes the interface and provides more options, such as easily renaming and duplicating existing configs.
 
 ## Collections / Overworld
 

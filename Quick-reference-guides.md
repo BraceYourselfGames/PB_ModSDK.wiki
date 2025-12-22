@@ -295,45 +295,50 @@ Mission blueprints. One of the most important and feature rich databases in the 
 - Most scenarios consist of steps (similar to dialog steps) and states (objectives and conditional reactions).
 - Check out the [[Creating scenarios|Creating-scenarios]] tutorial (TBD) to learn more.
 
-**Stats**<br>
-...
+🟨 **Stats**<br>
+Configs for stats measuring various characteristics of a completed fight: duration, travel distance, damage, etc. We do not recommend modifying this DB, it mostly provides metadata for UI and the DB can't be used to introduce new stats without dedicated tracking code.
 
 **Strikes**<br>
-...
+Definitions for various artillery strikes and airstrikes you can encounter in the game.
+- Effectively a blueprint for a special type of an owner-less attack action that is recognized by the prediction and execution systems and bakes information about firings from a specific weapon at a specific position.
+- Optionally reference an animated asset (mostly a plane doing a low pass over the map) and transforms on that animated asset. This allows making a strike where a plane fires missiles sideways, or fires a gun forward etc.
 
 *️⃣ **UnitGroups**<br>
-...
+Squads that players encounter in combat.
+- One of the most important configs referenced by FactionBranches and Scenarios (they do not reference individual units, only squads).
+- Used primarily through tag filters. Adding new squads with the right tags will ensure they automatically appear in game without any additional integration steps.
+- Each squad can declare up to 3 grades: different, progressively advanced versions (standard, veteran, elite). These grades are used by the escalation system to scale the difficulty of a scenario (or can be directly requested by a scenario squad slot).
 
 ## Collections / Other
 
 <img width="345" height="167" alt="image" src="https://github.com/user-attachments/assets/9c973289-925d-42bb-a54a-0e56f6e2f889" />
 
-**AssetPools**<br>
-...
+🟨 **AssetPools**<br>
+Configs for pooled assets. Currently, the game does not support side-loading new pooled assets through AssetBundles, so we recommend against modifying this database or adding new entries to it. The only value that might be worthwhile to modify is the `limit` value: increasing it would increase the number of instances (like missiles) that can simultaneously exist, at the cost of higher RAM and VRAM usage.
 
 **Codex**<br>
-...
+Articles available through the Codex screen. Assembled out of a list of interface entries, allowing for variable structure (the same slot can be a header, text, quote, image, video, etc). Can utilize textures from any TextureManager group, including sideloaded textures.
 
-**CutsceneVideo**<br>
-...
+🟨 **CutsceneVideo**<br>
+Configs for video cutscenes. We do not recommend modifying this DB as there isn't much that can be reasonably adjusted on these configs.
 
-**DifficultySettings**<br>
-...
+*️⃣ **DifficultySettings**<br>
+Configs for difficulty settings available in the pause menu or when starting a new game. Modifying existing difficulty settings by adding entries to the `levels` dictionaries is a quick way to add mod fine grained options.
 
-**GameSettings**<br>
-...
+🟨 **GameSettings**<br>
+Configs for different game settings (input, graphics, etc). We do not recommend modifying this database as the built-in values are tightly coupled to implementation of the settings in game code and there isn't much that can be added through configs alone. About the only potential target for modding in this database is adding more resolution options to the resolution setting.
 
-**InputActions**<br>
-...
+🟨 **InputActions**<br>
+Configs for individual actions a player can map inputs for (`Confirm`, `Execute`, `Move camera` etc). Modification not recommended.
 
-**InputHints**<br>
-...
+🟨 **InputHints**<br>
+Configs for input hints displayed in some parts of UI (`[User hotkey]: Skip cutscene` etc). Modification not recommended.
 
 **Tutorials**<br>
-...
+Linear tutorials displayed to the player at different moments throughout the game. A powerful system for linear content that can trigger completely arbitrary effects at every step, point out parts of the screen, block input and tap into progress in external systems. Can be potentially useful for mods (e.g. to interrupt gameplay to teach a player about a modded gameplay feature or issue items).
 
 **UIColors**<br>
-...
+A utility database for various colors used in the UI. Doesn't cover every color that appears in the interfaces across the game, only used in some special cases requiring perceptually uniform hue variations.
 
 ## Global
 
@@ -392,9 +397,3 @@ Various UI settings like color presets, multipliers for targeting calculations e
 
 🟥 **Tilesets**<br>
 Settings for combat level tilesets. Not a true collection data linker, inaccessible to the mod system.
-
-***
-
-# Mod types
-
-...

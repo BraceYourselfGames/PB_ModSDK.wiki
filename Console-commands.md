@@ -8,16 +8,16 @@ Not every command includes a description, but most are fairly understandable bas
 # Commands with prefix `data`
 
 ℹ️ **This is a list of all console commands with the prefix `data` (5 total).**<br>
-These commands relate to: [no description provided].
+These commands relate to database debugging. We do not recommend running any save/load commands in the live game.
 
-### .flush-analytics
+### flush-analytics
 
 Signatures:
 - `data.flush-analytics`
 
 ---
 
-### .generate-interface-manual
+### generate-interface-manual
 
 Generates a manual listing every class in the project that inherits from a specified interface
 
@@ -29,14 +29,14 @@ Arguments:
 
 ---
 
-### .list
+### list
 
 Signatures:
 - `data.list`
 
 ---
 
-### .load
+### load
 
 Load a database of a given type from YAML files. The argument must be a database class name, such as DataMultiLinkerSubsystem. Use the `list` command to list all available database class names.
 
@@ -48,7 +48,7 @@ Arguments:
 
 ---
 
-### .start-custom-game
+### start-custom-game
 
 Signatures:
 - `data.start-custom-game startKey`
@@ -63,9 +63,9 @@ Arguments:
 # Commands with prefix `ow`
 
 ℹ️ **This is a list of all console commands with the prefix `ow` (85 total).**<br>
-These commands relate to: [no description provided].
+These commands relate to the overworld or general campaign state. Most can be invoked from the base or overworld map. Some require overworld map.
 
-### .action-on-base
+### action-on-base
 
 Spawns overworld actions owned by the mobile base. Overworld actions are special entities that are displayed in the top left corner of the screen and usually express a process going over time or an objective, such as `liberate the capital` or `building a weapon` etc. Actions must be parented to an overworld entity, hence the `on-base` qualfiier, specifying it's an action parented to player base.
 
@@ -77,7 +77,7 @@ Arguments:
 
 ---
 
-### .action-on-base-to-selected
+### action-on-base-to-selected
 
 Spawns overworld actions owned by the mobile base targeting selected enemy. Overworld actions can target a second overworld entity aside from their owner. This is a very important feature for dozens of actions such as objectives or quest steps. A target might be used to enable a button letting you focus on a point on the map, or to create a certain side effect when a timer is elapsed, etc. This command makes an action parented to base but targeted at a selected overworld entity. Intended to be used similarly to combat entry commands, which require you to select an enemy on the map.
 
@@ -89,7 +89,7 @@ Arguments:
 
 ---
 
-### .action-on-selected
+### action-on-selected
 
 Create an overworld action owned by selected entity. Similar to ow.action-on-base, but creates an isolated action parented to selected overworld entity.
 
@@ -101,7 +101,7 @@ Arguments:
 
 ---
 
-### .action-on-selected-to-hovered
+### action-on-selected-to-hovered
 
 Create an overworld action owned by selected entity and targeting hovered entity. Similar to ow.action-on-base-to-selected, but this time, the action will be parent to selected entity, and will target a hovered entity, if any such entity exists. This is only needed to test exceptionally rare special actions that are not owned by a player and a targeting another non-player entity. The only one that comes to mind is an action where a special patrol is cancelling liberation of a player site.
 
@@ -113,7 +113,7 @@ Arguments:
 
 ---
 
-### .ai-reload
+### ai-reload
 
 Reissue all AI orders
 
@@ -122,7 +122,7 @@ Signatures:
 
 ---
 
-### .base-level-set
+### base-level-set
 
 Set base province and workshop levels
 
@@ -134,7 +134,7 @@ Arguments:
 
 ---
 
-### .base-overdrive-damage-bypass
+### base-overdrive-damage-bypass
 
 If enabled, the base won't be damaged once overheated in overdrive mode.
 
@@ -146,7 +146,7 @@ Arguments:
 
 ---
 
-### .base-speed-multiplier
+### base-speed-multiplier
 
 Multiply base speed by a set value
 
@@ -158,7 +158,7 @@ Arguments:
 
 ---
 
-### .cloak-base
+### cloak-base
 
 Toggle whether the player base is cloaked from enemies. Might interfere with events.
 
@@ -171,7 +171,7 @@ Arguments:
 
 ---
 
-### .cloud-evolution-speed-get
+### cloud-evolution-speed-get
 
 Returns the evolution speed of clouds as a multiplier of cloud speed (1 = no evolution
 
@@ -180,7 +180,7 @@ Signatures:
 
 ---
 
-### .cloud-evolution-speed-set
+### cloud-evolution-speed-set
 
 Adjusts the evolution speed of clouds as a multiplier of cloud speed (1 = no evolution
 
@@ -192,7 +192,7 @@ Arguments:
 
 ---
 
-### .cloud-speed-get
+### cloud-speed-get
 
 Returns the speed of the clouds as a multiplier of the wind speed
 
@@ -201,7 +201,7 @@ Signatures:
 
 ---
 
-### .cloud-speed-set
+### cloud-speed-set
 
 Adjusts the movement speed of the clouds as a multiplier of the wind speed
 
@@ -213,7 +213,7 @@ Arguments:
 
 ---
 
-### .codex-unlock
+### codex-unlock
 
 Unlock a codex article
 
@@ -225,7 +225,7 @@ Arguments:
 
 ---
 
-### .codex-unlock-all
+### codex-unlock-all
 
 Unlock all codex articles
 
@@ -234,7 +234,7 @@ Signatures:
 
 ---
 
-### .combat-escalation
+### combat-escalation
 
 Set specific escalation then reroll all combat description data.
 
@@ -246,7 +246,7 @@ Arguments:
 
 ---
 
-### .combat-reset
+### combat-reset
 
 Reroll all combat description data. Equivalent to cr.scenario-reset
 
@@ -255,7 +255,7 @@ Signatures:
 
 ---
 
-### .combat-skip
+### combat-skip
 
 Initiate combat at selected entity (if it's combat capable) and automatically complete it
 
@@ -264,7 +264,7 @@ Signatures:
 
 ---
 
-### .combat-skip-with-prog-increase
+### combat-skip-with-prog-increase
 
 Initiate combat at selected entity (if it's combat capable) and automatically complete it
 
@@ -273,7 +273,7 @@ Signatures:
 
 ---
 
-### .force-time-sky
+### force-time-sky
 
 Force specific time of day (will be overridden on next overworld update)
 
@@ -285,7 +285,7 @@ Arguments:
 
 ---
 
-### .force-travel-to-province
+### force-travel-to-province
 
 Move to specific province and trigger standard liberation quest in it. Only use for visual recording, do not use for campaign testing.
 
@@ -297,7 +297,7 @@ Arguments:
 
 ---
 
-### .hide-base
+### hide-base
 
 Toggle whether a base can be perceived by enemies.
 
@@ -310,7 +310,7 @@ Arguments:
 
 ---
 
-### .intr-exit
+### intr-exit
 
 Exit current interaction
 
@@ -319,7 +319,7 @@ Signatures:
 
 ---
 
-### .intr-start-checked
+### intr-start-checked
 
 Start new interaction with the selected entity
 
@@ -331,7 +331,7 @@ Arguments:
 
 ---
 
-### .intr-start-forced
+### intr-start-forced
 
 Start new interaction with the selected entity
 
@@ -343,7 +343,7 @@ Arguments:
 
 ---
 
-### .intr-start-review
+### intr-start-review
 
 Start new interaction in review mode (no effects, just text display)
 
@@ -355,7 +355,7 @@ Arguments:
 
 ---
 
-### .list-areas
+### list-areas
 
 Print a list of all areas.
 
@@ -364,7 +364,7 @@ Signatures:
 
 ---
 
-### .list-scenarios
+### list-scenarios
 
 Print a list of all scenarios.
 
@@ -373,7 +373,7 @@ Signatures:
 
 ---
 
-### .load-area
+### load-area
 
 Launch to a specific area.
 
@@ -385,7 +385,7 @@ Arguments:
 
 ---
 
-### .load-area-random
+### load-area-random
 
 Launch to an area (with option to specify filter).
 
@@ -398,7 +398,7 @@ Arguments:
 
 ---
 
-### .load-landscape
+### load-landscape
 
 Load a specific landscape.
 
@@ -410,7 +410,7 @@ Arguments:
 
 ---
 
-### .load-scenario
+### load-scenario
 
 Launch a specific scenario (with option to specify area).
 
@@ -426,7 +426,7 @@ Arguments:
 
 ---
 
-### .memory-get
+### memory-get
 
 Get memory key from entity id
 
@@ -440,7 +440,7 @@ Arguments:
 
 ---
 
-### .memory-list
+### memory-list
 
 List memory keys and values from persistent entity id
 
@@ -453,7 +453,7 @@ Arguments:
 
 ---
 
-### .memory-offset
+### memory-offset
 
 Offset float memory key on entity by id
 
@@ -468,7 +468,7 @@ Arguments:
 
 ---
 
-### .memory-remove
+### memory-remove
 
 Remove memory key from entity by persistent id
 
@@ -482,7 +482,7 @@ Arguments:
 
 ---
 
-### .memory-set
+### memory-set
 
 Set float memory on entity by id
 
@@ -497,7 +497,7 @@ Arguments:
 
 ---
 
-### .modify-pilots-hp
+### modify-pilots-hp
 
 Cut a random assortment of parts down to specified normalized integrity and barrier
 
@@ -514,7 +514,7 @@ Parameter descriptions:
 
 ---
 
-### .modify-units-hp
+### modify-units-hp
 
 Cut a random assortment of parts down to specified normalized integrity and barrier
 
@@ -531,7 +531,7 @@ Parameter descriptions:
 
 ---
 
-### .pilot-add
+### pilot-add
 
 Add a new pilot to the base
 
@@ -544,7 +544,7 @@ Arguments:
 
 ---
 
-### .pilot-add-trait
+### pilot-add-trait
 
 Add trait
 
@@ -558,7 +558,7 @@ Arguments:
 
 ---
 
-### .pilot-force-death
+### pilot-force-death
 
 Force pilot death
 
@@ -570,7 +570,7 @@ Arguments:
 
 ---
 
-### .pilot-hp-set
+### pilot-hp-set
 
 Set health of the selected pilot to a given raw value, within range of HP values pilot can use in this fight (between concussion threshold and starting health)
 
@@ -587,7 +587,7 @@ Parameter descriptions:
 
 ---
 
-### .pilot-hp-set-normalized
+### pilot-hp-set-normalized
 
 Set health of the selected pilot to a given normalized value (0-1), within range of HP values pilot can use in this fight (between concussion threshold and starting health)
 
@@ -604,7 +604,7 @@ Parameter descriptions:
 
 ---
 
-### .pilot-list
+### pilot-list
 
 List all pilot ids
 
@@ -613,7 +613,7 @@ Signatures:
 
 ---
 
-### .pilot-personality-set
+### pilot-personality-set
 
 Set health of the selected pilot to a given raw value, within range of HP values pilot can use in this fight (between concussion threshold and starting health)
 
@@ -630,7 +630,7 @@ Parameter descriptions:
 
 ---
 
-### .pilot-recruits-reset
+### pilot-recruits-reset
 
 Reset available pilot recruits
 
@@ -639,7 +639,7 @@ Signatures:
 
 ---
 
-### .pilot-reset-traits
+### pilot-reset-traits
 
 Reset traits
 
@@ -648,7 +648,7 @@ Signatures:
 
 ---
 
-### .pilot-reset-traits-with-type
+### pilot-reset-traits-with-type
 
 Reset traits with specific pilot type (class) and starter trait
 
@@ -660,7 +660,7 @@ Arguments:
 
 ---
 
-### .pilot-reset-traits-with-type-and-starter
+### pilot-reset-traits-with-type-and-starter
 
 Reset traits with class and starter trait
 
@@ -673,7 +673,7 @@ Arguments:
 
 ---
 
-### .pilot-spawn
+### pilot-spawn
 
 Create a randomized additional pilot and add them to player inventory
 
@@ -682,7 +682,7 @@ Signatures:
 
 ---
 
-### .pilot-stat-limit
+### pilot-stat-limit
 
 Set limit for a given pilot stat
 
@@ -695,7 +695,7 @@ Arguments:
 
 ---
 
-### .pilot-stat-set
+### pilot-stat-set
 
 Set pilot stat to a given value
 
@@ -708,7 +708,7 @@ Arguments:
 
 ---
 
-### .pilot-trauma
+### pilot-trauma
 
 Add trauma to a pilot
 
@@ -725,7 +725,7 @@ Parameter descriptions:
 
 ---
 
-### .pilot-xp-add
+### pilot-xp-add
 
 Add XP to selected pilot
 
@@ -737,7 +737,7 @@ Arguments:
 
 ---
 
-### .poi-destroy-selected
+### poi-destroy-selected
 
 Destroy selected overworld entity.
 
@@ -746,7 +746,7 @@ Signatures:
 
 ---
 
-### .poi-generate
+### poi-generate
 
 Generate POI automatically
 
@@ -759,7 +759,7 @@ Arguments:
 
 ---
 
-### .poi-generate-batch
+### poi-generate-batch
 
 Generate POI batch automatically
 
@@ -768,7 +768,7 @@ Signatures:
 
 ---
 
-### .poi-spawn
+### poi-spawn
 
 Spawn POI from a preset
 
@@ -784,7 +784,7 @@ Arguments:
 
 ---
 
-### .poi-toggle-visibility
+### poi-toggle-visibility
 
 Toggle visibility of all overworld 3d views (base, cities, missions, etc.). Doesn't affect UI markers.
 
@@ -793,7 +793,7 @@ Signatures:
 
 ---
 
-### .province-active
+### province-active
 
 Set the current province
 
@@ -805,7 +805,7 @@ Arguments:
 
 ---
 
-### .province-active-instant
+### province-active-instant
 
 Set the current province
 
@@ -817,7 +817,7 @@ Arguments:
 
 ---
 
-### .province-capture
+### province-capture
 
 Capture a province for the player
 
@@ -829,7 +829,7 @@ Arguments:
 
 ---
 
-### .province-capture-at-base
+### province-capture-at-base
 
 Capture a province for the player
 
@@ -838,7 +838,7 @@ Signatures:
 
 ---
 
-### .province-capture-at-cursor
+### province-capture-at-cursor
 
 Capture a province for the player
 
@@ -847,7 +847,7 @@ Signatures:
 
 ---
 
-### .province-list
+### province-list
 
 List all province ids
 
@@ -856,7 +856,7 @@ Signatures:
 
 ---
 
-### .province-modifier-add
+### province-modifier-add
 
 Add province modifier
 
@@ -868,7 +868,7 @@ Arguments:
 
 ---
 
-### .province-modifier-remove
+### province-modifier-remove
 
 Remove province modifier
 
@@ -880,7 +880,7 @@ Arguments:
 
 ---
 
-### .quest-progress
+### quest-progress
 
 Force quest progression
 
@@ -894,7 +894,7 @@ Arguments:
 
 ---
 
-### .quest-remove
+### quest-remove
 
 Remove ongoing quest
 
@@ -907,7 +907,7 @@ Arguments:
 
 ---
 
-### .quest-start
+### quest-start
 
 Start new quest
 
@@ -921,7 +921,7 @@ Arguments:
 
 ---
 
-### .see-all
+### see-all
 
 See all units, regardless of range
 
@@ -934,7 +934,7 @@ Arguments:
 
 ---
 
-### .set-reset-timer
+### set-reset-timer
 
 Sets countdown until enemy mission reset
 
@@ -946,7 +946,7 @@ Arguments:
 
 ---
 
-### .set-timescale
+### set-timescale
 
 Sets the simulation time scale in the overworld. Equivalent to clicking one of time scale buttons in the top right corner. Valid inputs are 0, 1, 2, 3.
 
@@ -958,7 +958,7 @@ Arguments:
 
 ---
 
-### .sim-lock
+### sim-lock
 
 Create a randomized additional pilot and add them to player inventory
 
@@ -971,7 +971,7 @@ Arguments:
 
 ---
 
-### .target-set-objective
+### target-set-objective
 
 Sets whether target is considered an objective, with an optional argument for whether it is a key confronation
 
@@ -985,7 +985,7 @@ Arguments:
 
 ---
 
-### .target-set-view
+### target-set-view
 
 Changes 3D asset of a selected overworld object. You can find valid asset names in the Resources/Content/Overworld folder.
 
@@ -997,7 +997,7 @@ Arguments:
 
 ---
 
-### .teleport
+### teleport
 
 Teleport to cursor.
 
@@ -1006,7 +1006,7 @@ Signatures:
 
 ---
 
-### .toggle-feature-checks
+### toggle-feature-checks
 
 Toggle feature checking
 
@@ -1015,7 +1015,7 @@ Signatures:
 
 ---
 
-### .tutorial-end
+### tutorial-end
 
 End any active tutorial
 
@@ -1024,7 +1024,7 @@ Signatures:
 
 ---
 
-### .tutorial-start
+### tutorial-start
 
 Start new tutorial
 
@@ -1036,7 +1036,7 @@ Arguments:
 
 ---
 
-### .unit-sel-frame-defect
+### unit-sel-frame-defect
 
 ...
 
@@ -1048,7 +1048,7 @@ Arguments:
 
 ---
 
-### .unit-sel-frame-hp
+### unit-sel-frame-hp
 
 ...
 
@@ -1060,7 +1060,7 @@ Arguments:
 
 ---
 
-### .vfx-create-on-selection
+### vfx-create-on-selection
 
 Attach pooled effect to selected entity
 
@@ -1072,7 +1072,7 @@ Arguments:
 
 ---
 
-### .vfx-list
+### vfx-list
 
 Print a list of all pooled assets (VFX)
 
@@ -1090,9 +1090,9 @@ Arguments:
 # Commands with prefix `cr`
 
 ℹ️ **This is a list of all console commands with the prefix `cr` (69 total).**<br>
-These commands relate to: [no description provided].
+These commands relate to the mobile base (crawler) or player inventory. Most require entering the mobile base to work.
 
-### .edit-system
+### edit-system
 
 Intended for modding. The first command you need to enter to edit a subsystem at runtime. Grabs a unit and part from the mech customization screen, requires entering a specific hardpoint as an argument. The `hardpointKey` argument is necessary because not every visual-embedding subsystem is accessible through the customization screen - a part might be the lowest possible level a player would be able to select. Running the command “pins” the subsystem for further editing, providing context to other console commands in this set.
 
@@ -1105,7 +1105,7 @@ Arguments:
 
 ---
 
-### .edit-vis-centered
+### edit-vis-centered
 
 Uses edit-system target. Toggles whether a given attachment is placed relative to true pivot (if false) or relative to visual center (if true). Attachments added via the vis-key command default to true.
 
@@ -1118,7 +1118,7 @@ Arguments:
 
 ---
 
-### .edit-vis-copy
+### edit-vis-copy
 
 Uses edit-system target. Creates a new attachment matched to the old attachment in terms of visuals, centering, position, rotation and scale. Very useful as a starting point in complex compositions: copy a certain precisely positioned piece, start modifying its visual, then start offsetting its position locally etc.
 
@@ -1131,7 +1131,7 @@ Arguments:
 
 ---
 
-### .edit-vis-dump
+### edit-vis-dump
 
 Uses edit-system target. Dumps the description of the currently selected subsystem visuals to console and Windows clipboard. Final step of tweaking attachment visuals - from there, you can paste the generated text into a YAML file in your mod.
 
@@ -1140,7 +1140,7 @@ Signatures:
 
 ---
 
-### .edit-vis-dump-key
+### edit-vis-dump-key
 
 Uses edit-system target. Dumps the description of one specific attachment to console. Not intended to be used for pasting into YAML, intended for quick reference and prioritizes readability.
 
@@ -1152,7 +1152,7 @@ Arguments:
 
 ---
 
-### .edit-vis-key
+### edit-vis-key
 
 Uses edit-system target. Adds an attachment with a given lookup key and visual model. If an attachment with a given lookup key already exists in the dictionary, replaces the visual model. Start with this command to register a new model or modify an existing attachment, then modify its placement. The visualKey argument supports autocomplete - start typing to discover what's available! Alternatively, check the ItemVisuals.zip album in the Official Sample Mods thread on Discord to see previews of every available 3D model.
 
@@ -1165,7 +1165,7 @@ Arguments:
 
 ---
 
-### .edit-vis-match
+### edit-vis-match
 
 Uses edit-system target. Matches position, rotation and scale of a first attachment to position, rotation and scale of a second attachment. Can be useful for pulling pieces together to begin local edits.
 
@@ -1178,7 +1178,7 @@ Arguments:
 
 ---
 
-### .edit-vis-match-pos
+### edit-vis-match-pos
 
 Uses edit-system target. Matches position, rotation and scale of a first attachment to position of a second attachment. Can be useful for pulling pieces together to begin local edits.
 
@@ -1191,7 +1191,7 @@ Arguments:
 
 ---
 
-### .edit-vis-match-rot
+### edit-vis-match-rot
 
 Uses edit-system target. Matches position, rotation and scale of a first attachment to rotation of a second attachment.
 
@@ -1204,7 +1204,7 @@ Arguments:
 
 ---
 
-### .edit-vis-match-scale
+### edit-vis-match-scale
 
 Uses edit-system target. Matches position, rotation and scale of a first attachment to scale of a second attachment.
 
@@ -1217,7 +1217,7 @@ Arguments:
 
 ---
 
-### .edit-vis-mirror
+### edit-vis-mirror
 
 Uses edit-system target. Mirrors position, rotation and scale of an attachment on a given axis. Experimental, might not work for anything but X axis.
 
@@ -1230,7 +1230,7 @@ Arguments:
 
 ---
 
-### .edit-vis-mirror-local
+### edit-vis-mirror-local
 
 Uses edit-system target. Mirrors rotation and scale of an attachment on a given axis while leaving position unmodified. Experimental, might not work for anything but X axis.
 
@@ -1243,7 +1243,7 @@ Arguments:
 
 ---
 
-### .edit-vis-pos
+### edit-vis-pos
 
 Uses edit-system target. Sets 3D position of a given attachment (for example, `cr.edit-vis-pos 01 (2, 0.5, -1.25)`).
 
@@ -1258,7 +1258,7 @@ Arguments:
 
 ---
 
-### .edit-vis-pos-offset
+### edit-vis-pos-offset
 
 Uses edit-system target. Offsets 3D position of a given attachment. Useful for progressively modifying a position without remembering previous values, e.g. shifting an attachment 20cm up and 10cm right without remembering what preceding values were.
 
@@ -1273,7 +1273,7 @@ Arguments:
 
 ---
 
-### .edit-vis-pos-offset-local
+### edit-vis-pos-offset-local
 
 Uses edit-system target. Offsets 1D position of a given attachment on a given local axis. Very useful for attachments that aren't aligned along any major axes. Allows you to express operations such as “shift a diagonally attached panel outward along its normal” without having to guess 2-3 offsets on separate axes.
 
@@ -1287,7 +1287,7 @@ Arguments:
 
 ---
 
-### .edit-vis-remove
+### edit-vis-remove
 
 Uses edit-system target. Remove an attachment with a specific key from a subsystem.
 
@@ -1299,7 +1299,7 @@ Arguments:
 
 ---
 
-### .edit-vis-remove-all
+### edit-vis-remove-all
 
 Uses edit-system target. Remove all attachments from a subsystem.
 
@@ -1308,7 +1308,7 @@ Signatures:
 
 ---
 
-### .edit-vis-remove-all-legacy-visuals
+### edit-vis-remove-all-legacy-visuals
 
 Uses edit-system target. Remove all legacy visuals from a subsystem (`visuals`, not `attachments` in the subsystem config). Legacy visuals only define a name and can't be moved, centered, scaled or rotated, so most modded items with attachments might not require them. They might be useful to keep around in some rare cases, e.g. when making a version of an armor with attachments layered on top of legacy visuals.
 
@@ -1317,7 +1317,7 @@ Signatures:
 
 ---
 
-### .edit-vis-rot
+### edit-vis-rot
 
 Uses edit-system target. Set subsystem attachment 3D rotation.
 
@@ -1332,7 +1332,7 @@ Arguments:
 
 ---
 
-### .edit-vis-rot-offset
+### edit-vis-rot-offset
 
 Uses edit-system target. Offset subsystem attachment 3D rotation
 
@@ -1347,7 +1347,7 @@ Arguments:
 
 ---
 
-### .edit-vis-save
+### edit-vis-save
 
 Uses edit-system target. Similar to the dump commands, but with an attempt to save the subsystem database to game data on top. This is not meant to be a way of implementing mods: we strongly recommend against direct game data modification, since it interferes with analytics, has issues with file permissions for some users and is rolled back by installation integrity checks. However, it can be useful in rare special cases where a modder might want to inspect a modified YAML file implementing the changes.
 
@@ -1356,7 +1356,7 @@ Signatures:
 
 ---
 
-### .edit-vis-scale
+### edit-vis-scale
 
 Uses edit-system target. Set subsystem attachment 3D scale
 
@@ -1371,7 +1371,7 @@ Arguments:
 
 ---
 
-### .edit-vis-scale-offset
+### edit-vis-scale-offset
 
 Uses edit-system target. Offset subsystem attachment 3D scale
 
@@ -1386,7 +1386,7 @@ Arguments:
 
 ---
 
-### .edit-vis-scale-uniform
+### edit-vis-scale-uniform
 
 Uses edit-system target. Set subsystem attachment scale (uniform)
 
@@ -1399,7 +1399,7 @@ Arguments:
 
 ---
 
-### .get-workshop-charges
+### get-workshop-charges
 
 Issue all existing workshop charges
 
@@ -1412,7 +1412,7 @@ Arguments:
 
 ---
 
-### .install-base-part
+### install-base-part
 
 Install mobile base part with specified name (use list-parts to find all names)
 
@@ -1424,7 +1424,7 @@ Arguments:
 
 ---
 
-### .install-base-parts-all
+### install-base-parts-all
 
 Install every mobile base part possible
 
@@ -1433,7 +1433,7 @@ Signatures:
 
 ---
 
-### .install-base-parts-filtered
+### install-base-parts-filtered
 
 Install every mobile base part matching filter. For parts with multiple possible installations, the game will install the full number of possible installations.
 
@@ -1445,7 +1445,7 @@ Arguments:
 
 ---
 
-### .inv-clear
+### inv-clear
 
 Clear all unit parts/systems in the inventory
 
@@ -1454,7 +1454,7 @@ Signatures:
 
 ---
 
-### .inventory-rotation-start
+### inventory-rotation-start
 
 Start item rotation in inventory
 
@@ -1463,7 +1463,7 @@ Signatures:
 
 ---
 
-### .inventory-rotation-stop
+### inventory-rotation-stop
 
 Stop item rotation in inventory
 
@@ -1472,7 +1472,7 @@ Signatures:
 
 ---
 
-### .inv-generate-part
+### inv-generate-part
 
 Run a part generator to print how a part is structured
 
@@ -1485,7 +1485,7 @@ Arguments:
 
 ---
 
-### .inv-spawn-everything-natural
+### inv-spawn-everything-natural
 
 Add all parts and all subsystems to inventory, with a natural looking spread of levels, ratings and subsystem counts
 
@@ -1494,7 +1494,7 @@ Signatures:
 
 ---
 
-### .inv-spawn-part
+### inv-spawn-part
 
 Add a specific part to inventory
 
@@ -1509,7 +1509,7 @@ Arguments:
 
 ---
 
-### .inv-spawn-parts
+### inv-spawn-parts
 
 Add all parts matching a given filter to inventory
 
@@ -1527,7 +1527,7 @@ Arguments:
 
 ---
 
-### .inv-spawn-parts-all-levels
+### inv-spawn-parts-all-levels
 
 Add all parts to inventory, with random level
 
@@ -1536,7 +1536,7 @@ Signatures:
 
 ---
 
-### .inv-spawn-parts-all-ratings
+### inv-spawn-parts-all-ratings
 
 Add all parts to inventory, at level 1, with each possible rating
 
@@ -1545,7 +1545,7 @@ Signatures:
 
 ---
 
-### .inv-spawn-parts-bodies
+### inv-spawn-parts-bodies
 
 Add all body parts to inventory
 
@@ -1560,7 +1560,7 @@ Arguments:
 
 ---
 
-### .inv-spawn-parts-wpn
+### inv-spawn-parts-wpn
 
 Add all weapons to inventory
 
@@ -1575,7 +1575,7 @@ Arguments:
 
 ---
 
-### .inv-spawn-subsystem
+### inv-spawn-subsystem
 
 Add a specific subsystem to inventory
 
@@ -1587,7 +1587,7 @@ Arguments:
 
 ---
 
-### .inv-spawn-subsystems
+### inv-spawn-subsystems
 
 Add all subsystems to inventory
 
@@ -1604,7 +1604,7 @@ Arguments:
 
 ---
 
-### .list-base-parts
+### list-base-parts
 
 List of all parts in the database
 
@@ -1613,7 +1613,7 @@ Signatures:
 
 ---
 
-### .movement-toggle
+### movement-toggle
 
 Override whether the vehicle is moving or not in the base scene
 
@@ -1622,7 +1622,7 @@ Signatures:
 
 ---
 
-### .remove-base-part
+### remove-base-part
 
 Remove mobile base part with specified name (use list-parts to find all names)
 
@@ -1634,7 +1634,7 @@ Arguments:
 
 ---
 
-### .remove-base-parts-all
+### remove-base-parts-all
 
 Install every mobile base part possible
 
@@ -1643,7 +1643,7 @@ Signatures:
 
 ---
 
-### .remove-base-parts-filtered
+### remove-base-parts-filtered
 
 Remove mobile base parts matching specified filter (use list-parts to find all names)
 
@@ -1655,7 +1655,7 @@ Arguments:
 
 ---
 
-### .res-add
+### res-add
 
 Issue resource of specified type in default amounts useful for testing (defined in resource configs)
 
@@ -1669,7 +1669,7 @@ Arguments:
 
 ---
 
-### .res-add-all
+### res-add-all
 
 Issue all existing resources in default amounts useful for testing (defined in resource configs)
 
@@ -1678,7 +1678,7 @@ Signatures:
 
 ---
 
-### .res-add-for-workshop
+### res-add-for-workshop
 
 Issue all existing resources in amount sufficient to build all existing workshop projects
 
@@ -1691,7 +1691,7 @@ Arguments:
 
 ---
 
-### .res-list
+### res-list
 
 List all resource keys in the game. Useful for resource-add commands
 
@@ -1700,7 +1700,7 @@ Signatures:
 
 ---
 
-### .res-lock
+### res-lock
 
 Lock the given resource from modification
 
@@ -1712,7 +1712,7 @@ Arguments:
 
 ---
 
-### .scenario-escape
+### scenario-escape
 
 Exit combat briefing by stunning the enemy. Equivalent to using smoke charge
 
@@ -1721,7 +1721,7 @@ Signatures:
 
 ---
 
-### .scenario-preview-camera-rotation-reset
+### scenario-preview-camera-rotation-reset
 
 Reset camera rotation around the briefing table
 
@@ -1730,7 +1730,7 @@ Signatures:
 
 ---
 
-### .scenario-preview-camera-rotation-toggle
+### scenario-preview-camera-rotation-toggle
 
 Toggle whether briefing camera rotates around the briefing table
 
@@ -1739,7 +1739,7 @@ Signatures:
 
 ---
 
-### .scenario-preview-show-squads
+### scenario-preview-show-squads
 
 Set visibility of unit groups instead of individual units
 
@@ -1751,7 +1751,7 @@ Arguments:
 
 ---
 
-### .scenario-preview-toggle-squads
+### scenario-preview-toggle-squads
 
 Toggle between showing individual units (player facing default) and per-squad (unit group) marker. potentially useful for verifying the right number of unit groups appears in a scenario or checking on rough locations of unit groups in busy scenarios
 
@@ -1760,7 +1760,7 @@ Signatures:
 
 ---
 
-### .scenario-reroll
+### scenario-reroll
 
 Redo the combat request process, starting by re-rolling a random scenario compatible with current site. Only works in briefing, allows you to regenerate combat data to quickly test scenario variations or edits.
 
@@ -1769,7 +1769,7 @@ Signatures:
 
 ---
 
-### .scenario-reset
+### scenario-reset
 
 Redo the combat request process for current scenario. Only works in briefing, allows you to regenerate combat data to quickly test scenario variations or edits.
 
@@ -1778,7 +1778,7 @@ Signatures:
 
 ---
 
-### .scenario-reset-current-area
+### scenario-reset-current-area
 
 Redo the combat request process for current scenario with the same map. Only works in briefing, allows you to regenerate combat data to quickly test scenario variations or edits.
 
@@ -1787,7 +1787,7 @@ Signatures:
 
 ---
 
-### .scenario-reset-with-modifier
+### scenario-reset-with-modifier
 
 Redo the combat request process for current scenario with the provided modifier toggled. Only works in briefing, allows you to regenerate combat data to quickly test scenario variations or edits.
 
@@ -1799,7 +1799,7 @@ Arguments:
 
 ---
 
-### .screenshot-inventory-items
+### screenshot-inventory-items
 
 Screenshot items currently displayed in the inventory selector UI
 
@@ -1815,7 +1815,7 @@ Arguments:
 
 ---
 
-### .sim-speed-reset
+### sim-speed-reset
 
 Reset base simulation speed
 
@@ -1824,7 +1824,7 @@ Signatures:
 
 ---
 
-### .sim-speed-set
+### sim-speed-set
 
 Set base simulation speed (0-2). This only affects the background environment time at the base and has no relation to overworld time. Mostly used for purposes like slow motion during mech customization.
 
@@ -1836,7 +1836,7 @@ Arguments:
 
 ---
 
-### .toggle-base-part-cost
+### toggle-base-part-cost
 
 Toggle base part cost
 
@@ -1845,7 +1845,7 @@ Signatures:
 
 ---
 
-### .workshop-part-progress
+### workshop-part-progress
 
 Progress workshop unlock for a given part preset
 
@@ -1859,7 +1859,7 @@ Arguments:
 
 ---
 
-### .workshop-parts-unlock
+### workshop-parts-unlock
 
 Progress workshop to max for parts matching a given filter
 
@@ -1872,7 +1872,7 @@ Arguments:
 
 ---
 
-### .workshop-subsystem-progress
+### workshop-subsystem-progress
 
 Progress workshop unlock for a given subsystem blueprint
 
@@ -1885,7 +1885,7 @@ Arguments:
 
 ---
 
-### .workshop-subsystems-unlock
+### workshop-subsystems-unlock
 
 Progress workshop to max for subsystems matching a given filter
 
@@ -1898,7 +1898,7 @@ Arguments:
 
 ---
 
-### .workshop-unlock-everything
+### workshop-unlock-everything
 
 Progress workshop to max for all subsystems and all parts
 
@@ -1912,9 +1912,9 @@ Signatures:
 # Commands with prefix `cm`
 
 ℹ️ **This is a list of all console commands with the prefix `cm` (74 total).**<br>
-These commands relate to: [no description provided].
+These commands relate to combat and should only be invoked while in combat, from the planning phase.
 
-### .action-restrictions
+### action-restrictions
 
 Set action restriction usage. Action restrictions are a special feature that tracks which actions a player is allowed to use. The feature is only used in the prequel tutorial scenario to make the player limited to a few actions at a time.
 
@@ -1926,7 +1926,7 @@ Arguments:
 
 ---
 
-### .apply-heat
+### apply-heat
 
 Apply heat to the selected unit
 
@@ -1938,7 +1938,7 @@ Arguments:
 
 ---
 
-### .apply-stagger
+### apply-stagger
 
 Apply stagger debuff to the selected unit
 
@@ -1950,7 +1950,7 @@ Arguments:
 
 ---
 
-### .camera-fov
+### camera-fov
 
 Set camera field of view angle
 
@@ -1962,7 +1962,7 @@ Arguments:
 
 ---
 
-### .camera-fov-reset
+### camera-fov-reset
 
 Reset camera field of view angle
 
@@ -1971,7 +1971,7 @@ Signatures:
 
 ---
 
-### .camera-height-limits
+### camera-height-limits
 
 Set height limits for camera
 
@@ -1985,7 +1985,7 @@ Arguments:
 
 ---
 
-### .camera-mech-disable
+### camera-mech-disable
 
 Detach the combat camera from a mech
 
@@ -1994,7 +1994,7 @@ Signatures:
 
 ---
 
-### .camera-mech-enable
+### camera-mech-enable
 
 Attach the combat camera to currently selected mech
 
@@ -2006,7 +2006,7 @@ Arguments:
 
 ---
 
-### .camera-mech-set-aim-damping
+### camera-mech-set-aim-damping
 
 Set custom aim damping for mech-attached camera
 
@@ -2018,7 +2018,7 @@ Arguments:
 
 ---
 
-### .camera-mech-set-fov
+### camera-mech-set-fov
 
 Set custom FOV for mech-attached camera
 
@@ -2030,7 +2030,7 @@ Arguments:
 
 ---
 
-### .camera-mech-set-movement-damping
+### camera-mech-set-movement-damping
 
 Set custom movement damping for mech-attached camera
 
@@ -2042,7 +2042,7 @@ Arguments:
 
 ---
 
-### .camera-mech-set-offset
+### camera-mech-set-offset
 
 Set custom offset for mech-attached camera
 
@@ -2054,7 +2054,7 @@ Arguments:
 
 ---
 
-### .camera-mech-set-orbit-angle
+### camera-mech-set-orbit-angle
 
 Set custom orbit angle for mech-attached camera
 
@@ -2066,7 +2066,7 @@ Arguments:
 
 ---
 
-### .camera-offset
+### camera-offset
 
 Set the camera height over the terrain (only active if  stable camera is on)
 
@@ -2078,7 +2078,7 @@ Arguments:
 
 ---
 
-### .camera-preset-default
+### camera-preset-default
 
 Set default camera preset (FOV 40, ZL 160)
 
@@ -2087,7 +2087,7 @@ Signatures:
 
 ---
 
-### .camera-preset-fisheye
+### camera-preset-fisheye
 
 Set fisheye camera preset (FOV 70, ZL 300)
 
@@ -2096,7 +2096,7 @@ Signatures:
 
 ---
 
-### .camera-preset-telephoto
+### camera-preset-telephoto
 
 Set telephoto camera preset (FOV 15, ZL 300)
 
@@ -2105,7 +2105,7 @@ Signatures:
 
 ---
 
-### .camera-stable
+### camera-stable
 
 Prevent the camera from following the terrain
 
@@ -2118,7 +2118,7 @@ Arguments:
 
 ---
 
-### .camera-zoom-limit
+### camera-zoom-limit
 
 Set camera zoom limit
 
@@ -2130,7 +2130,7 @@ Arguments:
 
 ---
 
-### .camera-zoom-limit-reset
+### camera-zoom-limit-reset
 
 Reset camera zoom limit
 
@@ -2139,7 +2139,7 @@ Signatures:
 
 ---
 
-### .controlai
+### controlai
 
 Take control of AI units
 
@@ -2152,7 +2152,7 @@ Arguments:
 
 ---
 
-### .crash-unit
+### crash-unit
 
 Crash selected unit
 
@@ -2166,7 +2166,7 @@ Arguments:
 
 ---
 
-### .destroy-volume-block
+### destroy-volume-block
 
 Destroy structure volume block at cursor
 
@@ -2175,7 +2175,7 @@ Signatures:
 
 ---
 
-### .execute-by-turns
+### execute-by-turns
 
 Set the current turn index. Can be used to progress through scenarios faster.
 
@@ -2187,7 +2187,7 @@ Arguments:
 
 ---
 
-### .force-defeat
+### force-defeat
 
 Force scenario to end in defeat
 
@@ -2196,7 +2196,7 @@ Signatures:
 
 ---
 
-### .force-mech-anim-update
+### force-mech-anim-update
 
 Force mech animation updates for every unit.
 
@@ -2205,7 +2205,7 @@ Signatures:
 
 ---
 
-### .force-victory
+### force-victory
 
 Force scenario to end in victory
 
@@ -2214,7 +2214,7 @@ Signatures:
 
 ---
 
-### .fx-asset-test-key
+### fx-asset-test-key
 
 Set pooled VFX asset key. Used when assets are spawned at cursor with Numpad 3 test hotkey.
 
@@ -2226,7 +2226,7 @@ Arguments:
 
 ---
 
-### .fx-asset-test-offset
+### fx-asset-test-offset
 
 Set pooled VFX asset offset from the ground. Used when assets are spawned at cursor with Numpad 3 test hotkey.
 
@@ -2238,7 +2238,7 @@ Arguments:
 
 ---
 
-### .fx-destruction-print-stats
+### fx-destruction-print-stats
 
 Print stats relating to level destruction.
 
@@ -2247,7 +2247,7 @@ Signatures:
 
 ---
 
-### .fx-destruction-weight
+### fx-destruction-weight
 
 Override weight of destruction effects (smoke & embers). Set to -1 to return to automatic weight based on combat destruction. Set to 0-1 to override.
 
@@ -2259,7 +2259,7 @@ Arguments:
 
 ---
 
-### .godmode
+### godmode
 
 Make your units take no damage
 
@@ -2272,7 +2272,7 @@ Arguments:
 
 ---
 
-### .hit-multiplier-enemy
+### hit-multiplier-enemy
 
 Multiply damage on hits to enemy units by this value.
 
@@ -2284,7 +2284,7 @@ Arguments:
 
 ---
 
-### .hit-multiplier-player
+### hit-multiplier-player
 
 Multiply damage on hits to player units by this value.
 
@@ -2296,7 +2296,7 @@ Arguments:
 
 ---
 
-### .kill-enemy
+### kill-enemy
 
 Destroy all enemy units
 
@@ -2305,7 +2305,7 @@ Signatures:
 
 ---
 
-### .kill-player
+### kill-player
 
 Destroy all player units
 
@@ -2314,7 +2314,7 @@ Signatures:
 
 ---
 
-### .level-damage-reset
+### level-damage-reset
 
 Reset level damage.
 
@@ -2323,7 +2323,7 @@ Signatures:
 
 ---
 
-### .noheat
+### noheat
 
 Make your units ignore heat
 
@@ -2336,7 +2336,7 @@ Arguments:
 
 ---
 
-### .offset-unit-integrity
+### offset-unit-integrity
 
 Set selected unit barrier to 0 in all sockets
 
@@ -2348,7 +2348,7 @@ Arguments:
 
 ---
 
-### .pilot-hp-configure
+### pilot-hp-configure
 
 Reconfigure all combat HP values on the selected pilot
 
@@ -2363,7 +2363,7 @@ Parameter descriptions:
 
 ---
 
-### .pilot-hp-set
+### pilot-hp-set
 
 Set health of the selected pilot to a given raw value, within range of HP values pilot can use in this fight (between concussion threshold and starting health)
 
@@ -2375,7 +2375,7 @@ Arguments:
 
 ---
 
-### .pilot-hp-set-normalized
+### pilot-hp-set-normalized
 
 Set health of the selected pilot to a given normalized value (0-1), within range of HP values pilot can use in this fight (between concussion threshold and starting health)
 
@@ -2387,7 +2387,7 @@ Arguments:
 
 ---
 
-### .reset-part-charges
+### reset-part-charges
 
 Reset part charges on selected unit
 
@@ -2396,7 +2396,7 @@ Signatures:
 
 ---
 
-### .reset-slide-damping
+### reset-slide-damping
 
 Reset sliding friction for mechs and tanks to shipped settings.
 
@@ -2405,7 +2405,7 @@ Signatures:
 
 ---
 
-### .scenario-info-dev
+### scenario-info-dev
 
 Toggle CIViewCombatScenarioStatus developer mode. Results in the top right scenario status widget displaying a few more bits of information useful for runtime scenario debugging.
 
@@ -2417,7 +2417,7 @@ Arguments:
 
 ---
 
-### .scenario-regen
+### scenario-regen
 
 Force scenario regeneration from blueprint. Intended to be used when developing scenarios, to refresh a runtime-only copy of the scenario stored in the generator system. Without this command, it's impossible to see any changes you make to scenario DB mid-combat.
 
@@ -2426,7 +2426,7 @@ Signatures:
 
 ---
 
-### .set-ai-targeting-profile
+### set-ai-targeting-profile
 
 Set the targeting profile of the selected unit.
 
@@ -2438,7 +2438,7 @@ Arguments:
 
 ---
 
-### .set-biome
+### set-biome
 
 Sets the current terrain biome
 
@@ -2450,7 +2450,7 @@ Arguments:
 
 ---
 
-### .set-ground-cast-sphere-radius
+### set-ground-cast-sphere-radius
 
 Change radius of sphere used for ground casts when falling.
 
@@ -2462,7 +2462,7 @@ Arguments:
 
 ---
 
-### .set-hover-cast-sphere-radius
+### set-hover-cast-sphere-radius
 
 Change radius of sphere used for ground casts when skidding.
 
@@ -2474,7 +2474,7 @@ Arguments:
 
 ---
 
-### .set-slide-damping
+### set-slide-damping
 
 Change sliding friction for mechs and tanks. Lower values mean units will slide farther after crashing from a collision.
 
@@ -2487,7 +2487,7 @@ Arguments:
 
 ---
 
-### .set-slow-timescale
+### set-slow-timescale
 
 Sets the simulation time scale when slowmo mode is enabled
 
@@ -2499,7 +2499,7 @@ Arguments:
 
 ---
 
-### .set-snow-surface-intensity
+### set-snow-surface-intensity
 
 Sets the current snow surface intensity
 
@@ -2511,7 +2511,7 @@ Arguments:
 
 ---
 
-### .set-unit-barrier
+### set-unit-barrier
 
 Set selected unit barrier to 0 in all sockets
 
@@ -2526,7 +2526,7 @@ Arguments:
 
 ---
 
-### .set-unit-integrity
+### set-unit-integrity
 
 Set selected unit barrier to 0 in all sockets
 
@@ -2541,7 +2541,7 @@ Arguments:
 
 ---
 
-### .set-unit-level
+### set-unit-level
 
 Set all parts in a given unit to a specified level.
 
@@ -2553,7 +2553,7 @@ Arguments:
 
 ---
 
-### .set-unit-prediction-limit
+### set-unit-prediction-limit
 
 Set prediction limit for a given unit
 
@@ -2565,7 +2565,7 @@ Arguments:
 
 ---
 
-### .set-unit-stat-multiplier
+### set-unit-stat-multiplier
 
 Set selected unit stat to be multiplied. For example, make unit barrier halved.
 
@@ -2578,7 +2578,7 @@ Arguments:
 
 ---
 
-### .spawn-override-clear
+### spawn-override-clear
 
 Clear all spawn menu part preset overrides (any blueprint, any socket)
 
@@ -2593,7 +2593,7 @@ Arguments:
 
 ---
 
-### .spawn-override-set
+### spawn-override-set
 
 Overrides a specifief socket with a part on mechs generated through the spawn menu
 
@@ -2608,7 +2608,7 @@ Arguments:
 
 ---
 
-### .spawn-unit
+### spawn-unit
 
 Create the specified enemy unit at the mouse cursor position
 
@@ -2622,7 +2622,7 @@ Arguments:
 
 ---
 
-### .spawn-unit-group
+### spawn-unit-group
 
 Create the specified enemy group at a free spawn group closest to cursor
 
@@ -2637,7 +2637,7 @@ Arguments:
 
 ---
 
-### .status-add
+### status-add
 
 Add status effect to the selected unit
 
@@ -2651,7 +2651,7 @@ Arguments:
 
 ---
 
-### .status-remove
+### status-remove
 
 Remove status effect from the selected unit
 
@@ -2663,7 +2663,7 @@ Arguments:
 
 ---
 
-### .strike-spawn
+### strike-spawn
 
 Create an airstrike on current cursor position
 
@@ -2675,7 +2675,7 @@ Arguments:
 
 ---
 
-### .teleport
+### teleport
 
 Teleport selected unit to cursor
 
@@ -2684,7 +2684,7 @@ Signatures:
 
 ---
 
-### .unit-composite-remove
+### unit-composite-remove
 
 Remove the specified unit composite
 
@@ -2696,7 +2696,7 @@ Arguments:
 
 ---
 
-### .unit-composite-remove-last
+### unit-composite-remove-last
 
 Remove the last spawned unit composite
 
@@ -2705,7 +2705,7 @@ Signatures:
 
 ---
 
-### .unit-composite-respawn
+### unit-composite-respawn
 
 Respawn the last unit composite at last spawn position
 
@@ -2714,7 +2714,7 @@ Signatures:
 
 ---
 
-### .unit-composite-spawn
+### unit-composite-spawn
 
 Create the specified unit composite
 
@@ -2732,7 +2732,7 @@ Arguments:
 
 ---
 
-### .unit-composite-target-clear
+### unit-composite-target-clear
 
 Clear any target position override set via unit-composite-target-override command.
 
@@ -2741,7 +2741,7 @@ Signatures:
 
 ---
 
-### .unit-composite-target-override
+### unit-composite-target-override
 
 Make all unit composites rotate towards current cursor position (at the moment of issuing this command)
 
@@ -2750,7 +2750,7 @@ Signatures:
 
 ---
 
-### .unit-speed-override
+### unit-speed-override
 
 Set unit speed to a new value, regardless of its equipment stats (within limits allowed by unit type)
 
@@ -2762,7 +2762,7 @@ Arguments:
 
 ---
 
-### .unit-speed-override-clear
+### unit-speed-override-clear
 
 Remove speed override from selected unit
 

@@ -173,7 +173,7 @@ This content type allows you to sideload Asset Bundles: packaged Unity Engine co
 
 - Metadata flag: `includesLocalizationEdits`
 - Folder: `LocalizationEdits/`
-- Refer to the [[Creating-text-mods|Creating-text-mods]] to learn about making this type of modification with the SDK.
+- Refer to the [[Creating text mods|Creating-text-mods]] to learn about making this type of modification with the SDK.
 
 This type of content payload enables you to add text to the localization database. It is rare (and will be even rare in the future) that data files under `Confgs/Data` and `Configs/DataDecomposed` contain any player facing text, since storing text that way prevents the possibility of localization and easy text modification. Most of the text in the game will eventually be stored in localization database, under `Configs/Text`, split into versions for different languages. This poses a problem to mods, however - if you add a new item, and the text for it is not stored in the main data config, how do you add player facing text for it?
 

@@ -70,3 +70,8 @@ As of writing this article, Phantom Brigade release 2.1 has several issues that 
 - Custom visuals might not correctly disappear when unequipping items or changing focus in inventory
 
 We strongly recommend installing ModExtensions (available on [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3626035263) and [Nexus](https://www.nexusmods.com/phantombrigade/mods/79)) and making it a dependency for your mod for the time being, until these issues are addressed in a future Phantom Brigade release.
+
+# Samples
+
+Reference files:
+- The files placed in Assets/User/Sources that are referenced by AssetBundles can be downloaded here: [Sample assets](https://drive.google.com/file/d/1HMWT-2UwxYBZh7Ml6PueuXQddJ7-C9lu/view?usp=sharing)

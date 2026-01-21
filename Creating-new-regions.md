@@ -298,3 +298,10 @@ Integrating a province into region one (`g1`) makes the province easy to test, s
 > - The province prefabs can embed more than just a root level GameObject. You can drag arbitrary decorations into them to add cities, factories etc. to your landscapes!
 
 We can't wait to see what worlds you create!
+
+# Samples
+
+Reference files:
+- The mod project is available here: [Sample repository](https://github.com/artyom-zuev/PB_ModSDK_Samples/tree/main/PB2.Sample.LandscapeAsset).
+- The files placed in Assets/User/Sources that are referenced by AssetBundles can be downloaded here: [Sample assets](https://drive.google.com/file/d/1s9wFKW_08aqekqI_mmMQZ4D_vECykixR/view?usp=sharing)
+- The exported mod is available here: [Sample mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3622322952)

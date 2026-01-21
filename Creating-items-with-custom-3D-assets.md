@@ -74,4 +74,4 @@ We strongly recommend installing ModExtensions (available on [Workshop](https://
 # Samples
 
 Reference files:
-- The files placed in Assets/User/Sources that are referenced by AssetBundles can be downloaded here: [Sample assets](https://drive.google.com/file/d/1HMWT-2UwxYBZh7Ml6PueuXQddJ7-C9lu/view?usp=sharing)
+- The files placed in Assets/User/Sources that are referenced by AssetBundles in the screenshots of this tutorial can be downloaded here: [Sample assets](https://drive.google.com/file/d/1HMWT-2UwxYBZh7Ml6PueuXQddJ7-C9lu/view?usp=sharing)

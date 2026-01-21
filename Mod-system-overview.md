@@ -164,6 +164,9 @@ This content type allows you to overwrite existing textures or extend the set of
 - Metadata flag: `includesAssetBundles`
 - Folder: `AssetBundles/`
 - Refer to the [[Creating asset mods|Creating-asset-mods]] to learn about making this type of modification with the SDK.
+- Further reading:
+  - [[Creating items with custom 3D assets|Creating-items-with-custom-3D-assets]]
+  - [[Creating new regions|Creating-new-regions]]
 
 This content type allows you to sideload Asset Bundles: packaged Unity Engine content like prefabs and 3D models. The sideloaded assets can be used by library mods or (if belong to some known types) be automatically picked up by the game. Check the article above and the [Introduction to Asset Bundles](https://docs.unity3d.com/6000.3/Documentation/Manual/AssetBundlesIntro.html) article in the Unity documentation to learn more.
 

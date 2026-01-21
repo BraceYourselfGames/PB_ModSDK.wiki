@@ -92,4 +92,4 @@ The game scans every loaded asset bundle to find if any assets within match a fe
 ## Further reading
 
 - [[Creating new regions|Creating-new-regions]]
-- [[Creating item assets|Creating-item-assets]]
+- [[Creating items with custom 3D assets|Creating-items-with-custom-3D-assets]]

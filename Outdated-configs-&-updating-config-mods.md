@@ -1,4 +1,4 @@
-Every time Phantom Brigade releases an update (such as [update 2.1](https://store.steampowered.com/news/app/553540/view/618811986201805512)), your mods need to be updated as well. Since mod export relies on comparing the Configs folder in your mod project folder to the canonical Configs folder in the SDK, your mod exports might not work as expected after the SDK is updated. 
+Every time Phantom Brigade releases an update (such as [update 2.2](https://store.steampowered.com/news/app/553540/view/668369251018474164)), your mods need to be updated as well. Since mod export relies on comparing the Configs folder in your mod project folder to the canonical Configs folder in the SDK, your mod exports might not work as expected after the SDK is updated. 
 
 # Update process
 
